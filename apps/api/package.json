@@ -1,0 +1,44 @@
+{
+  "name": "@qashflow/api",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "dev": "nest start --watch",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "db:seed": "tsx src/scripts/seed.ts",
+    "test:phase1": "nest build && node --test dist/test/phase1.e2e.test.js",
+    "test:phase2": "nest build && node --test dist/test/phase2.e2e.test.js",
+    "test:phase3": "nest build && node --test dist/test/phase3.e2e.test.js",
+    "test:phase4": "nest build && node --test dist/test/phase4.e2e.test.js",
+    "test:phase5": "nest build && node --test dist/test/phase5.e2e.test.js",
+    "test:phase7": "nest build && node --test dist/test/phase7.audit.test.js",
+    "test:all": "nest build && node --test dist/test/phase1.e2e.test.js dist/test/phase2.e2e.test.js dist/test/phase3.e2e.test.js dist/test/phase4.e2e.test.js dist/test/phase5.e2e.test.js dist/test/phase7.audit.test.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@nestjs/platform-express": "^11.0.12",
+    "@qashflow/shared": "workspace:*",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "dotenv": "^16.4.7",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.14.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.6",
+    "@types/express": "^5.0.1",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

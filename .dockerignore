@@ -1,0 +1,11 @@
+node_modules
+.git
+.env
+.env.*
+!.env.production.example
+apps/mobile/build
+apps/mobile/.dart_tool
+apps/web/.next
+apps/api/dist
+packages/shared/dist
+*.log

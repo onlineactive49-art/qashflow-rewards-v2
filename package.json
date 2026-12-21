@@ -1,0 +1,23 @@
+{
+  "name": "qashflow-v2",
+  "private": true,
+  "version": "2.0.0",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @qashflow/api db:migrate",
+    "db:seed": "pnpm --filter @qashflow/api db:seed",
+    "dev:api": "pnpm --filter @qashflow/api dev",
+    "dev:web": "pnpm --filter @qashflow/web dev",
+    "build": "pnpm --filter @qashflow/shared build && pnpm --filter @qashflow/api build && pnpm --filter @qashflow/web build",
+    "test:phase1": "pnpm --filter @qashflow/api test:phase1",
+    "test:phase2": "pnpm --filter @qashflow/api test:phase2",
+    "test:phase3": "pnpm --filter @qashflow/api test:phase3",
+    "test:phase4": "pnpm --filter @qashflow/api test:phase4",
+    "test:phase5": "pnpm --filter @qashflow/api test:phase5",
+    "test:phase7": "pnpm --filter @qashflow/api test:phase7",
+    "test:all": "pnpm --filter @qashflow/api test:all",
+    "ledger:verify": "node scripts/verify-trial-balance.mjs"
+  }
+}
