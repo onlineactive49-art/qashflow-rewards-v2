@@ -37,6 +37,7 @@ import {
 import { ADMIN_PERMISSIONS, convertUsdMinorToDisplay, type LanguageCode } from '@qashflow/shared';
 import { CryptoService } from '../../common/crypto/crypto.module';
 import { DatabaseService } from '../../common/db/database.module';
+import { getClientIp } from '../../common/http/client-ip';
 import { RedisService } from '../../common/redis/redis.module';
 import { AdminModule, AuditLogService } from '../admin/admin.module';
 import {
@@ -896,6 +897,10 @@ export class CpaService {
       if (!user) {
         throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'Target user for postback not found' });
       }
+      // Never credit suspended / banned accounts (the network event is still logged in `webhooks`)
+      if (user.status !== 'active') {
+        return { duplicate: false, ignored: true, reason: `USER_${user.status.toUpperCase()}`, conversionId: null, status: 'ignored' };
+      }
       const countryCode = resolvedCountry || user.country_code.trim().toUpperCase();
 
       const grossMinor = Number(input.grossPayoutMinor) || Number(offer.gross_payout_minor);
@@ -961,6 +966,10 @@ export class CpaService {
       };
     });
 
+    if ('ignored' in outcome && outcome.ignored) {
+      await this.markWebhookStatus(network.slug, eventId, 'ignored', outcome.reason);
+      return { processed: false, ...outcome };
+    }
     await this.markWebhookStatus(network.slug, eventId, outcome.duplicate ? 'ignored' : 'processed');
     return { processed: true, ...outcome };
   }
@@ -1453,7 +1462,7 @@ export class CpaWebhooksController {
         signature: String(sigHeader || body.signature || body.sig || ''),
       },
       {
-        ip: String(req.headers['x-forwarded-for'] || req.ip || ''),
+        ip: getClientIp(req),
         headers: { 'x-cpa-signature': sigHeader ? 'present' : 'absent', 'user-agent': req.headers['user-agent'] },
         rawPayload: body,
       }
@@ -1480,7 +1489,7 @@ export class CpaWebhooksController {
         signature: String(sigHeader || query.sig || query.signature || ''),
       },
       {
-        ip: String(req.headers['x-forwarded-for'] || req.ip || ''),
+        ip: getClientIp(req),
         headers: { 'x-cpa-signature': sigHeader ? 'present' : 'absent', 'user-agent': req.headers['user-agent'] },
         rawPayload: query,
       }

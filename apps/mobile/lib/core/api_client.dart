@@ -92,14 +92,18 @@ class QashFlowApiClient {
     final current = auth ? readTokens() : null;
     var resp = await send(current?.accessToken);
 
-    // Seamless Refresh Token Rotation on 401
+    // Seamless Refresh Token Rotation on 401 (single-flight: parallel 401s share ONE refresh call,
+    // otherwise the second call replays a rotated token and the server revokes the whole session)
     if (auth && resp.statusCode == 401 && current != null && current.refreshToken.isNotEmpty) {
-      final refreshed = await _tryRefresh(current.refreshToken);
-      if (refreshed != null) {
-        await writeTokens(refreshed);
-        resp = await send(refreshed.accessToken);
+      final latest = readTokens();
+      if (latest != null && latest.accessToken != current.accessToken) {
+        // Another request already rotated the tokens while this one was in flight
+        resp = await send(latest.accessToken);
       } else {
-        await writeTokens(null);
+        final refreshed = await _refreshSingleFlight(current.refreshToken);
+        if (refreshed != null) {
+          resp = await send(refreshed.accessToken);
+        }
       }
     }
 
@@ -125,6 +129,21 @@ class QashFlowApiClient {
     }
 
     return decoded['data'];
+  }
+
+  Future<TokenPair?>? _inFlightRefresh;
+
+  Future<TokenPair?> _refreshSingleFlight(String refreshToken) {
+    final pending = _inFlightRefresh;
+    if (pending != null) return pending;
+    final future = () async {
+      final refreshed = await _tryRefresh(refreshToken);
+      await writeTokens(refreshed);
+      return refreshed;
+    }();
+    _inFlightRefresh = future;
+    future.whenComplete(() => _inFlightRefresh = null);
+    return future;
   }
 
   Future<TokenPair?> _tryRefresh(String refreshToken) async {

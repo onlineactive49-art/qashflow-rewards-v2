@@ -20,6 +20,7 @@ import * as jwt from 'jsonwebtoken';
 import * as crypto from 'crypto';
 import { ENV } from '../../common/config/env';
 import { CryptoService } from '../../common/crypto/crypto.module';
+import { getClientIp } from '../../common/http/client-ip';
 import { DatabaseService } from '../../common/db/database.module';
 import { RedisService } from '../../common/redis/redis.module';
 import { GeoModule, GeoService } from '../geo/geo.module';
@@ -133,10 +134,25 @@ export class AuthService {
     }
   }
 
-  async registerUser(dto: RegisterDto, ip?: string, userAgent?: string, deviceSignal?: string) {
+  async registerUser(
+    dto: RegisterDto,
+    ip?: string,
+    userAgent?: string,
+    deviceSignal?: string,
+    edgeCountry?: string
+  ) {
     await this.enforceRateLimit(`rl:auth:reg:${ip || 'local'}`, 20, 60);
 
-    const detected = await this.geo.detectCountry({ overrideCode: dto.countryCode });
+    // Country (and therefore currency, COD/CPA eligibility and payout rules) follows where the user
+    // actually is: the CDN geo header wins. The client-sent countryCode is only a fallback when no
+    // edge header exists (local dev / direct access), so users cannot pick a more favourable country.
+    const edgePick = edgeCountry
+      ? await this.geo.detectCountry({ cfCountry: edgeCountry })
+      : null;
+    const detected =
+      edgePick && edgePick.detectedBy === 'edge_header'
+        ? edgePick
+        : await this.geo.detectCountry({ overrideCode: dto.countryCode });
     const country = detected.country;
     const currencyCode = country.defaultCurrencyCode;
     const lang = dto.languageCode || 'ar';
@@ -318,8 +334,21 @@ export class AuthService {
       throw new UnauthorizedException({ code: 'INVALID_REFRESH_TOKEN', message: 'Refresh token not recognized' });
     }
 
+    if (!row.revoked_at && row.expires_at.getTime() <= Date.now()) {
+      throw new UnauthorizedException({ code: 'REFRESH_TOKEN_EXPIRED', message: 'Refresh token expired' });
+    }
+
+    // Atomically claim the token: of two concurrent requests with the same token only one wins,
+    // so a session can never fork into two valid token chains.
+    const claimed = row.revoked_at
+      ? { rowCount: 0 }
+      : await this.db.query(
+          `UPDATE refresh_tokens SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL`,
+          [row.id]
+        );
+
     // Reuse detection: an already-revoked token was replayed -> revoke entire family immediately!
-    if (row.revoked_at) {
+    if (!claimed.rowCount) {
       await this.db.query(
         `UPDATE refresh_tokens SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL`,
         [row.family_id]
@@ -330,10 +359,6 @@ export class AuthService {
       });
     }
 
-    if (row.expires_at.getTime() <= Date.now()) {
-      throw new UnauthorizedException({ code: 'REFRESH_TOKEN_EXPIRED', message: 'Refresh token expired' });
-    }
-
     const next = await this.issueRefreshToken({
       actorType: row.actor_type,
       actorId: row.actor_id,
@@ -342,10 +367,7 @@ export class AuthService {
       userAgent,
     });
 
-    await this.db.query(
-      `UPDATE refresh_tokens SET revoked_at = now(), replaced_by = $2 WHERE id = $1`,
-      [row.id, next.tokenId]
-    );
+    await this.db.query(`UPDATE refresh_tokens SET replaced_by = $2 WHERE id = $1`, [row.id, next.tokenId]);
 
     if (row.actor_type === 'user') {
       const uRes = await this.db.query<{ id: string; email: string; status: string }>(
@@ -533,21 +555,21 @@ export class AuthController {
 
   @Post('register')
   register(@Body() dto: RegisterDto, @Req() req: Request) {
-    const ip = String(req.headers['x-forwarded-for'] || req.ip || '');
     const deviceSignal = typeof req.headers['x-device-signal'] === 'string' ? req.headers['x-device-signal'] : undefined;
-    return this.authService.registerUser(dto, ip, req.headers['user-agent'], deviceSignal);
+    const edgeCountry = typeof req.headers['cf-ipcountry'] === 'string' ? req.headers['cf-ipcountry'] : undefined;
+    return this.authService.registerUser(dto, getClientIp(req), req.headers['user-agent'], deviceSignal, edgeCountry);
   }
 
   @Post('login')
   @HttpCode(200)
   login(@Body() dto: LoginDto, @Req() req: Request) {
-    return this.authService.loginUser(dto, req.ip, req.headers['user-agent']);
+    return this.authService.loginUser(dto, getClientIp(req), req.headers['user-agent']);
   }
 
   @Post('refresh')
   @HttpCode(200)
   refresh(@Body() dto: RefreshDto, @Req() req: Request) {
-    return this.authService.rotateRefreshToken(dto.refreshToken, req.ip, req.headers['user-agent']);
+    return this.authService.rotateRefreshToken(dto.refreshToken, getClientIp(req), req.headers['user-agent']);
   }
 
   @Post('logout')
@@ -563,13 +585,13 @@ export class AuthController {
 
   @Post('admin/bootstrap')
   adminBootstrap(@Body() dto: AdminBootstrapDto, @Req() req: Request) {
-    return this.authService.bootstrapFirstAdmin(dto, req.ip, req.headers['user-agent']);
+    return this.authService.bootstrapFirstAdmin(dto, getClientIp(req), req.headers['user-agent']);
   }
 
   @Post('admin/login')
   @HttpCode(200)
   adminLogin(@Body() dto: LoginDto, @Req() req: Request) {
-    return this.authService.loginAdmin(dto, req.ip, req.headers['user-agent']);
+    return this.authService.loginAdmin(dto, getClientIp(req), req.headers['user-agent']);
   }
 }
 

@@ -201,7 +201,7 @@ export default function AffiliateStorefrontPage() {
 
   if (loading && !data) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-[#0F2854] font-bold">
+      <div className="min-h-screen bg-[#F3F6F4] flex items-center justify-center text-[#0A3A35] font-bold">
         QashFlow Storefront...
       </div>
     );
@@ -209,12 +209,12 @@ export default function AffiliateStorefrontPage() {
 
   if (error && !data) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <div className="text-xl font-extrabold text-[#0F2854]">
+      <div className="min-h-screen bg-[#F3F6F4] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="text-xl font-semibold text-[#0A3A35]">
           {lang === 'ar' ? 'الصفحة غير متوفرة حالياً' : 'Storefront Not Found'}
         </div>
         <p className="text-sm text-slate-600">{error}</p>
-        <Link href="/" className="px-5 py-2.5 rounded-xl bg-[#0F2854] text-white text-sm font-bold">
+        <Link href="/" className="px-5 py-2.5 rounded-lg bg-[#0A3A35] text-white text-sm font-bold">
           {lang === 'ar' ? 'العودة إلى QashFlow Rewards' : 'Back to QashFlow Rewards'}
         </Link>
       </div>
@@ -231,14 +231,14 @@ export default function AffiliateStorefrontPage() {
       : countries;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F3F6F4]">
       <header className="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#0F2854] text-white flex items-center justify-center font-extrabold">
+          <div className="w-9 h-9 rounded-lg bg-[#0A3A35] text-white flex items-center justify-center font-semibold">
             Q
           </div>
           <div>
-            <div className="font-extrabold text-[#0F2854] text-sm sm:text-base">QashFlow Storefront</div>
+            <div className="font-semibold text-[#0A3A35] text-sm sm:text-base">QashFlow Storefront</div>
             <div className="text-[11px] text-slate-500">
               {lang === 'ar' ? 'بواسطة المسوّق المعتمد:' : 'Verified Partner:'} {data.affiliateLink.marketerName}
             </div>
@@ -248,7 +248,7 @@ export default function AffiliateStorefrontPage() {
           <select
             value={countryCode || data.geo.country.code}
             onChange={(e) => setCountryCode(e.target.value)}
-            className="rounded-xl border border-[#BDE8F5] bg-[#EBF7FC] text-[#1C4D8D] text-xs font-bold px-3 py-2"
+            className="rounded-lg border border-[#BCDFCF] bg-[#E4F3EC] text-[#0F6B5F] text-xs font-bold px-3 py-2"
           >
             {selectableCountries.map((c) => (
               <option key={c.code} value={c.code}>
@@ -259,7 +259,7 @@ export default function AffiliateStorefrontPage() {
           <button
             type="button"
             onClick={() => setLang(lang === 'ar' ? 'fr' : lang === 'fr' ? 'en' : 'ar')}
-            className="inline-flex items-center gap-1 rounded-xl bg-[#1C4D8D] text-white px-3 py-2 text-xs font-bold"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#0F6B5F] text-white px-3 py-2 text-xs font-bold"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang.toUpperCase()}</span>
@@ -271,7 +271,7 @@ export default function AffiliateStorefrontPage() {
         {/* Product / Service Details */}
         <section className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5 shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF7FC] text-[#1C4D8D] text-xs font-extrabold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E4F3EC] text-[#0F6B5F] text-xs font-semibold">
               {data.kind === 'physical' ? (
                 <ShoppingBag className="w-3.5 h-3.5" />
               ) : (
@@ -295,21 +295,21 @@ export default function AffiliateStorefrontPage() {
           </div>
 
           {data.affiliateLink.customHeadline && (
-            <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-900">
+            <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs font-bold text-amber-900">
               {data.affiliateLink.customHeadline}
             </div>
           )}
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2854] leading-snug">{title}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#0A3A35] leading-snug">{title}</h1>
           <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
 
-          <div className="rounded-2xl bg-[#0F2854] text-white p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl bg-[#0A3A35] text-white p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-xs text-[#BDE8F5]">{lang === 'ar' ? 'السعر الإجمالي' : 'Price'}</div>
-              <div className="text-3xl font-extrabold mt-1 tabular-nums">{data.item.sellingPriceFormatted}</div>
+              <div className="text-xs text-[#BCDFCF]">{lang === 'ar' ? 'السعر الإجمالي' : 'Price'}</div>
+              <div className="text-3xl font-semibold mt-1 tabular-nums">{data.item.sellingPriceFormatted}</div>
             </div>
             {data.kind === 'physical' && (
-              <div className="text-xs text-[#BDE8F5] space-y-1">
+              <div className="text-xs text-[#BCDFCF] space-y-1">
                 <div className="flex items-center gap-1.5">
                   <Truck className="w-4 h-4" />
                   <span>
@@ -322,7 +322,7 @@ export default function AffiliateStorefrontPage() {
               </div>
             )}
             {data.kind === 'service' && data.item.deliveryTimeHours && (
-              <div className="text-xs text-[#BDE8F5]">
+              <div className="text-xs text-[#BCDFCF]">
                 {lang === 'ar' ? 'مدة التنفيذ:' : 'Delivery:'} {data.item.deliveryTimeHours}h
               </div>
             )}
@@ -330,14 +330,14 @@ export default function AffiliateStorefrontPage() {
 
           {data.item.specs && Object.keys(data.item.specs).length > 0 && (
             <div className="space-y-2">
-              <h2 className="font-extrabold text-sm text-[#0F2854]">
+              <h2 className="font-semibold text-sm text-[#0A3A35]">
                 {lang === 'ar' ? 'المواصفات التقنية' : 'Specifications'}
               </h2>
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {Object.entries(data.item.specs).map(([k, v]) => (
-                  <div key={k} className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs flex justify-between">
+                  <div key={k} className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs flex justify-between">
                     <span className="text-slate-500 font-semibold">{k}</span>
-                    <span className="font-extrabold text-[#0F2854]">{String(v)}</span>
+                    <span className="font-semibold text-[#0A3A35]">{String(v)}</span>
                   </div>
                 ))}
               </div>
@@ -361,14 +361,14 @@ export default function AffiliateStorefrontPage() {
               <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-extrabold text-[#0F2854]">
+              <h2 className="text-xl font-semibold text-[#0A3A35]">
                 {lang === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Order Placed Successfully!'}
               </h2>
-              <div className="rounded-2xl bg-[#EBF7FC] border border-[#BDE8F5] p-4 space-y-1">
-                <div className="text-xs text-[#1C4D8D] font-bold">
+              <div className="rounded-2xl bg-[#E4F3EC] border border-[#BCDFCF] p-4 space-y-1">
+                <div className="text-xs text-[#0F6B5F] font-bold">
                   {lang === 'ar' ? 'رقم تتبع الطلب' : 'Order Tracking Number'}
                 </div>
-                <div className="text-2xl font-mono font-extrabold text-[#0F2854]" dir="ltr">
+                <div className="text-2xl font-mono font-semibold text-[#0A3A35]" dir="ltr">
                   {createdOrder.orderNumber}
                 </div>
               </div>
@@ -384,14 +384,14 @@ export default function AffiliateStorefrontPage() {
               <button
                 type="button"
                 onClick={() => setCreatedOrder(null)}
-                className="w-full py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-[#0F2854]"
+                className="w-full py-2.5 rounded-lg border border-slate-200 text-xs font-bold text-[#0A3A35]"
               >
                 {lang === 'ar' ? 'تقديم طلب آخر' : 'Place Another Order'}
               </button>
             </div>
           ) : (
             <>
-              <h2 className="text-lg font-extrabold text-[#0F2854]">
+              <h2 className="text-lg font-semibold text-[#0A3A35]">
                 {data.kind === 'physical'
                   ? lang === 'ar'
                     ? 'اطلب الآن — الدفع عند الاستلام'
@@ -402,7 +402,7 @@ export default function AffiliateStorefrontPage() {
               </h2>
 
               {error && (
-                <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 text-xs font-bold">
+                <div className="rounded-lg bg-red-50 border border-red-200 text-red-700 px-3.5 py-2.5 text-xs font-bold">
                   {error}
                 </div>
               )}
@@ -417,7 +417,7 @@ export default function AffiliateStorefrontPage() {
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
@@ -431,7 +431,7 @@ export default function AffiliateStorefrontPage() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="+216 ..."
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
@@ -448,7 +448,7 @@ export default function AffiliateStorefrontPage() {
                     dir="ltr"
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -464,7 +464,7 @@ export default function AffiliateStorefrontPage() {
                           required
                           value={customerCity}
                           onChange={(e) => setCustomerCity(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                          className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                         />
                       </div>
                       <div>
@@ -477,7 +477,7 @@ export default function AffiliateStorefrontPage() {
                           max={20}
                           value={quantity}
                           onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-                          className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
+                          className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
                         />
                       </div>
                     </div>
@@ -490,7 +490,7 @@ export default function AffiliateStorefrontPage() {
                         rows={2}
                         value={customerAddress}
                         onChange={(e) => setCustomerAddress(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                        className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                       />
                     </div>
                   </>
@@ -507,14 +507,14 @@ export default function AffiliateStorefrontPage() {
                       value={briefNotes}
                       onChange={(e) => setBriefNotes(e.target.value)}
                       placeholder={lang === 'ar' ? 'اذكر اسم المشروع، الرابط، والملاحظات المطلوبة...' : 'Describe your project...'}
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                      className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 )}
 
                 {data.kind !== 'physical' && (
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center gap-2 text-[11px] text-slate-600">
-                    <Lock className="w-4 h-4 text-[#1C4D8D] shrink-0" />
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 flex items-center gap-2 text-[11px] text-slate-600">
+                    <Lock className="w-4 h-4 text-[#0F6B5F] shrink-0" />
                     <span>
                       {lang === 'ar'
                         ? 'يتطلب هذا الطلب دفعاً إلكترونياً مؤكداً قبل التسليم (لا يدعم الدفع عند الاستلام).'
@@ -526,7 +526,7 @@ export default function AffiliateStorefrontPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white font-extrabold text-sm transition-colors disabled:opacity-50"
+                  className="w-full py-3 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white font-semibold text-sm transition-colors disabled:opacity-50"
                 >
                   {submitting
                     ? '...'

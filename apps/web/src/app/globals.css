@@ -1,22 +1,98 @@
+/* Readex Pro with the HEXP (hyper-expansion) axis, used only for money figures */
+@font-face {
+  font-family: 'Readex Pro Hexp';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('/fonts/readex-pro-latin-hexp-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+@font-face {
+  font-family: 'Readex Pro Hexp';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('/fonts/readex-pro-arabic-hexp-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    background-color: #F8FAFC;
-    color: #0F2854;
+    background-color: #f3f6f4;
+    color: #0a3a35;
+    -webkit-text-size-adjust: 100%;
   }
 
-  html[dir='rtl'] body {
-    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  body {
+    font-family: 'Readex Pro Variable', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'kern';
+    line-height: 1.6;
   }
 
-  html[dir='ltr'] body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #ffe3a8;
+    color: #062925;
+  }
+
+  /* One visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #0f6b5f;
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #0f6b5f !important;
+    box-shadow: 0 0 0 3px rgba(15, 107, 95, 0.18);
+  }
+  .on-ink :focus-visible {
+    outline-color: #ffb020;
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+@layer utilities {
+  .tabular-nums,
+  .font-mono {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .font-mono {
+    letter-spacing: 0.01em;
+  }
+
+  /* Readex Pro's hyper-expansion axis: wide, confident figures for money */
+  .type-expanded {
+    font-family: 'Readex Pro Hexp', 'Readex Pro Variable', system-ui, sans-serif;
+    font-variation-settings: 'HEXP' 60;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
 }

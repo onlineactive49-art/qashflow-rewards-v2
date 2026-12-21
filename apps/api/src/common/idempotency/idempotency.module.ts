@@ -47,11 +47,12 @@ export class IdempotencyService {
 
     const existing = await client.query<{
       scope: string;
+      actor_id: string | null;
       request_hash: string;
       response_status: number | null;
       response_body: T | null;
     }>(
-      `SELECT scope, request_hash, response_status, response_body
+      `SELECT scope, actor_id, request_hash, response_status, response_body
        FROM idempotency_keys
        WHERE key = $1
        FOR UPDATE`,
@@ -60,7 +61,9 @@ export class IdempotencyService {
 
     if (existing.rowCount && existing.rowCount > 0) {
       const row = existing.rows[0];
-      if (row.scope !== params.scope || row.request_hash !== reqHash) {
+      // Keys are global: a key stored for one actor must never replay its response to another one
+      const sameActor = (row.actor_id || null) === (params.actorId || null);
+      if (row.scope !== params.scope || row.request_hash !== reqHash || !sameActor) {
         throw new ConflictException({
           code: 'IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_PAYLOAD',
           message: 'This Idempotency-Key was already used for a different request payload',
