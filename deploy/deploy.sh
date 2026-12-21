@@ -70,7 +70,7 @@ echo "${READY_JSON}"
 
 # Atomically claim initial Super Admin bootstrap if not yet bootstrapped
 if [[ -n "${ADMIN_BOOTSTRAP_EMAIL:-}" && -n "${ADMIN_BOOTSTRAP_PASSWORD:-}" ]]; then
-  STATUS_JSON="$(docker compose -f "${COMPOSE_FILE}" --env-file "${ENV_FILE}" exec -T api wget -qO- http://127.0.0.1:4000/api/v1/auth/admin/bootstrap-status || true)"
+  STATUS_JSON="$(docker compose -f "${COMPOSE_FILE}" --env-file "${ENV_FILE}" exec -T api wget -qO- http://127.0.0.1:4000/api/v1/auth/admin/status || true)"
   if echo "${STATUS_JSON}" | grep -q '"bootstrapped":false'; then
     echo "==> Claiming initial Super Admin account (${ADMIN_BOOTSTRAP_EMAIL})..."
     docker compose -f "${COMPOSE_FILE}" --env-file "${ENV_FILE}" exec -T api node -e "
