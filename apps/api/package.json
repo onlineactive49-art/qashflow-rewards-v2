@@ -15,7 +15,8 @@
     "test:phase4": "nest build && node --test dist/test/phase4.e2e.test.js",
     "test:phase5": "nest build && node --test dist/test/phase5.e2e.test.js",
     "test:phase7": "nest build && node --test dist/test/phase7.audit.test.js",
-    "test:all": "nest build && node --test dist/test/phase1.e2e.test.js dist/test/phase2.e2e.test.js dist/test/phase3.e2e.test.js dist/test/phase4.e2e.test.js dist/test/phase5.e2e.test.js dist/test/phase7.audit.test.js"
+    "test:phase8": "nest build && node --test dist/test/phase8.security-fixes.test.js",
+    "test:all": "nest build && node --test dist/test/phase1.e2e.test.js dist/test/phase2.e2e.test.js dist/test/phase3.e2e.test.js dist/test/phase4.e2e.test.js dist/test/phase5.e2e.test.js dist/test/phase7.audit.test.js dist/test/phase8.security-fixes.test.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.12",

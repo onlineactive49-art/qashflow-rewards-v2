@@ -17,6 +17,7 @@
     "test:phase4": "pnpm --filter @qashflow/api test:phase4",
     "test:phase5": "pnpm --filter @qashflow/api test:phase5",
     "test:phase7": "pnpm --filter @qashflow/api test:phase7",
+    "test:phase8": "pnpm --filter @qashflow/api test:phase8",
     "test:all": "pnpm --filter @qashflow/api test:all",
     "ledger:verify": "node scripts/verify-trial-balance.mjs"
   }

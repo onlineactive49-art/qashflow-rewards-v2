@@ -1596,6 +1596,16 @@ export class OrdersService {
         });
       }
 
+      // Once delivered/completed an order can only move to a negative terminal state (return/refund),
+      // never back into the fulfilment pipeline.
+      const fulfilled = ['delivered', 'completed'];
+      if (fulfilled.includes(order.order_status) && !terminalNegative.includes(dto.status) && dto.status !== 'completed') {
+        throw new BadRequestException({
+          code: 'INVALID_ORDER_TRANSITION',
+          message: `Cannot move order from ${order.order_status} back to ${dto.status}`,
+        });
+      }
+
       const settings = await this.commissions.getSettings(client);
       let commissionResult: unknown = null;
 

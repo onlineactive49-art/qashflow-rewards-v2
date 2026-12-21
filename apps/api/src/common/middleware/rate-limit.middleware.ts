@@ -2,11 +2,13 @@ import { Injectable, NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
 import { ENV } from '../config/env';
 import { RedisService } from '../redis/redis.module';
+import { getClientIp } from '../http/client-ip';
 
 const SENSITIVE_PATH_PATTERNS = [
   /\/auth\/login$/,
   /\/auth\/register$/,
-  /\/admin\/auth\/login$/,
+  /\/auth\/admin\/(login|bootstrap)$/,
+  /\/auth\/refresh$/,
   /\/payouts\/request$/,
 ];
 
@@ -23,13 +25,8 @@ export class RateLimitMiddleware implements NestMiddleware {
       return;
     }
 
-    const rawFwd = req.headers['x-forwarded-for'];
-    const clientIp = (
-      (typeof rawFwd === 'string' ? rawFwd.split(',')[0] : Array.isArray(rawFwd) ? rawFwd[0] : '') ||
-      req.ip ||
-      req.socket?.remoteAddress ||
-      'unknown'
-    ).trim();
+    // Spoof-proof caller IP (see getClientIp): a client-supplied X-Forwarded-For must not pick the bucket
+    const clientIp = getClientIp(req) || 'unknown';
 
     const isSensitive = SENSITIVE_PATH_PATTERNS.some((rx) => rx.test(path));
     const windowSec = Number(process.env.RATE_LIMIT_WINDOW_SEC || ENV.RATE_LIMIT_WINDOW_SEC || 60);
