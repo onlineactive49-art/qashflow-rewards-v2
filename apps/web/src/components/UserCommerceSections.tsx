@@ -253,7 +253,7 @@ export function UserCommerceSections(props: {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#0F2854]">
+            <h1 className="text-2xl font-semibold text-[#0A3A35]">
               {lang === 'ar' ? 'سوق المنتجات الملموسة (COD)' : 'Physical Products Affiliate Marketplace'}
             </h1>
             <p className="text-xs text-slate-500 mt-1">
@@ -269,7 +269,7 @@ export function UserCommerceSections(props: {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={lang === 'ar' ? 'ابحث في المنتجات...' : 'Search products...'}
-              className="rounded-xl border border-slate-200 bg-white ps-9 pe-3 py-2 text-xs w-56"
+              className="rounded-lg border border-slate-200 bg-white ps-9 pe-3 py-2 text-xs w-56"
             />
           </div>
         </div>
@@ -279,14 +279,14 @@ export function UserCommerceSections(props: {
             <div key={p.id} className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7FC] text-[#1C4D8D] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E4F3EC] text-[#0F6B5F] font-bold">
                     {lang === 'ar' ? p.categoryNameAr : p.categoryNameEn}
                   </span>
                   <span className="font-mono text-slate-500">
                     {lang === 'ar' ? `المخزون: ${p.stockQuantity ?? 0}` : `Stock: ${p.stockQuantity ?? 0}`}
                   </span>
                 </div>
-                <h2 className="font-extrabold text-base text-[#0F2854]">
+                <h2 className="font-semibold text-base text-[#0A3A35]">
                   {lang === 'ar' ? p.titleAr : lang === 'fr' ? p.titleFr : p.titleEn}
                 </h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -295,13 +295,13 @@ export function UserCommerceSections(props: {
               </div>
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
+                  <div className="rounded-lg bg-slate-50 p-3">
                     <div className="text-[11px] text-slate-500">{lang === 'ar' ? 'سعر البيع' : 'Selling Price'}</div>
-                    <div className="font-extrabold text-[#0F2854] tabular-nums">{p.sellingPriceFormatted}</div>
+                    <div className="font-semibold text-[#0A3A35] tabular-nums">{p.sellingPriceFormatted}</div>
                   </div>
-                  <div className="rounded-xl bg-emerald-50 p-3">
+                  <div className="rounded-lg bg-emerald-50 p-3">
                     <div className="text-[11px] text-emerald-700 font-bold">{lang === 'ar' ? 'عمولتك الصافية' : 'Your Commission'}</div>
-                    <div className="font-extrabold text-emerald-800 tabular-nums">{p.sellerCommissionFormatted}</div>
+                    <div className="font-semibold text-emerald-800 tabular-nums">{p.sellerCommissionFormatted}</div>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -309,7 +309,7 @@ export function UserCommerceSections(props: {
                     type="button"
                     disabled={busyId === p.id}
                     onClick={() => generateLink('product', p.id)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
                   >
                     <Link2 className="w-3.5 h-3.5" />
                     <span>{lang === 'ar' ? 'إنشاء رابط و صفحة بيع' : 'Create Sales Link'}</span>
@@ -317,7 +317,7 @@ export function UserCommerceSections(props: {
                   <button
                     type="button"
                     onClick={() => setCodProduct(p)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#EBF7FC] hover:bg-[#BDE8F5] text-[#0F2854] text-xs font-bold"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#E4F3EC] hover:bg-[#BCDFCF] text-[#0A3A35] text-xs font-bold"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
                     <span>{lang === 'ar' ? 'تسجيل طلب عميل COD' : 'Submit COD Order'}</span>
@@ -335,10 +335,10 @@ export function UserCommerceSections(props: {
               onSubmit={submitMarketerCodOrder}
               className="w-full max-w-md rounded-3xl bg-white p-6 space-y-3.5 shadow-2xl"
             >
-              <h3 className="font-extrabold text-lg text-[#0F2854]">
+              <h3 className="font-semibold text-lg text-[#0A3A35]">
                 {lang === 'ar' ? 'تسجيل طلب عميل (الدفع عند الاستلام)' : 'Submit Customer COD Order'}
               </h3>
-              <div className="text-xs text-[#1C4D8D] font-bold bg-[#EBF7FC] rounded-xl px-3 py-2">
+              <div className="text-xs text-[#0F6B5F] font-bold bg-[#E4F3EC] rounded-lg px-3 py-2">
                 {lang === 'ar' ? codProduct.titleAr : codProduct.titleEn} · {codProduct.sellingPriceFormatted}
               </div>
               <input
@@ -347,7 +347,7 @@ export function UserCommerceSections(props: {
                 placeholder={lang === 'ar' ? 'اسم العميل الكامل' : 'Customer Full Name'}
                 value={custName}
                 onChange={(e) => setCustName(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
               />
               <div className="grid grid-cols-2 gap-2.5">
                 <input
@@ -357,7 +357,7 @@ export function UserCommerceSections(props: {
                   placeholder="+216 ..."
                   value={custPhone}
                   onChange={(e) => setCustPhone(e.target.value)}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                  className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                 />
                 <input
                   type="number"
@@ -365,7 +365,7 @@ export function UserCommerceSections(props: {
                   max={20}
                   value={custQty}
                   onChange={(e) => setCustQty(Math.max(1, Number(e.target.value)))}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
+                  className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
                 />
               </div>
               <input
@@ -374,7 +374,7 @@ export function UserCommerceSections(props: {
                 placeholder={lang === 'ar' ? 'المدينة / الولاية' : 'City'}
                 value={custCity}
                 onChange={(e) => setCustCity(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
               />
               <textarea
                 required
@@ -382,20 +382,20 @@ export function UserCommerceSections(props: {
                 placeholder={lang === 'ar' ? 'عنوان التوصيل بالتفصيل' : 'Delivery Address'}
                 value={custAddress}
                 onChange={(e) => setCustAddress(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
               />
               <div className="flex gap-2 pt-2">
                 <button
                   type="submit"
                   disabled={busyId === codProduct.id}
-                  className="flex-1 py-2.5 rounded-xl bg-[#0F2854] text-white text-xs font-extrabold"
+                  className="flex-1 py-2.5 rounded-lg bg-[#0A3A35] text-white text-xs font-semibold"
                 >
                   {lang === 'ar' ? 'تأكيد تسجيل الطلب' : 'Submit COD Order'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCodProduct(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold"
+                  className="px-4 py-2.5 rounded-lg border border-slate-200 text-xs font-bold"
                 >
                   {lang === 'ar' ? 'إلغاء' : 'Cancel'}
                 </button>
@@ -411,7 +411,7 @@ export function UserCommerceSections(props: {
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F2854]">
+          <h1 className="text-2xl font-semibold text-[#0A3A35]">
             {lang === 'ar' ? 'السوق الرقمي للتسويق بالعمولة' : 'Digital Products Marketplace'}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -431,7 +431,7 @@ export function UserCommerceSections(props: {
                   </span>
                   <span className="text-slate-500 font-semibold">{d.supplierName}</span>
                 </div>
-                <h2 className="font-extrabold text-base text-[#0F2854]">
+                <h2 className="font-semibold text-base text-[#0A3A35]">
                   {lang === 'ar' ? d.titleAr : lang === 'fr' ? d.titleFr : d.titleEn}
                 </h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -440,20 +440,20 @@ export function UserCommerceSections(props: {
               </div>
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
+                  <div className="rounded-lg bg-slate-50 p-3">
                     <div className="text-[11px] text-slate-500">{lang === 'ar' ? 'سعر البيع' : 'Price'}</div>
-                    <div className="font-extrabold text-[#0F2854] tabular-nums">{d.sellingPriceFormatted}</div>
+                    <div className="font-semibold text-[#0A3A35] tabular-nums">{d.sellingPriceFormatted}</div>
                   </div>
-                  <div className="rounded-xl bg-emerald-50 p-3">
+                  <div className="rounded-lg bg-emerald-50 p-3">
                     <div className="text-[11px] text-emerald-700 font-bold">{lang === 'ar' ? 'عمولتك' : 'Commission'}</div>
-                    <div className="font-extrabold text-emerald-800 tabular-nums">{d.sellerCommissionFormatted}</div>
+                    <div className="font-semibold text-emerald-800 tabular-nums">{d.sellerCommissionFormatted}</div>
                   </div>
                 </div>
                 <button
                   type="button"
                   disabled={busyId === d.id}
                   onClick={() => generateLink('product', d.id)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
                 >
                   <Package className="w-3.5 h-3.5" />
                   <span>{lang === 'ar' ? 'إنشاء رابط تسويق المنتج الرقمي' : 'Generate Digital Affiliate Link'}</span>
@@ -471,7 +471,7 @@ export function UserCommerceSections(props: {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#0F2854]">
+            <h1 className="text-2xl font-semibold text-[#0A3A35]">
               {lang === 'ar' ? 'سوق الخدمات الرقمية المشروعة' : 'Legitimate Digital Services Marketplace'}
             </h1>
             <p className="text-xs text-slate-500 mt-1">
@@ -480,7 +480,7 @@ export function UserCommerceSections(props: {
                 : '100% compliance-approved design, web & SEO services — fake engagement services are strictly prohibited.'}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
             <ShieldCheck className="w-4 h-4" />
             <span>{lang === 'ar' ? 'خدمات معتمدة قانونياً' : 'Compliance Verified'}</span>
           </span>
@@ -491,14 +491,14 @@ export function UserCommerceSections(props: {
             <div key={s.id} className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7FC] text-[#1C4D8D] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E4F3EC] text-[#0F6B5F] font-bold">
                     {lang === 'ar' ? s.categoryNameAr : s.categoryNameEn}
                   </span>
                   <span className="text-slate-500 font-semibold">
                     {lang === 'ar' ? `التنفيذ: ${s.deliveryTimeHours} ساعة` : `Delivery: ${s.deliveryTimeHours}h`}
                   </span>
                 </div>
-                <h2 className="font-extrabold text-base text-[#0F2854]">
+                <h2 className="font-semibold text-base text-[#0A3A35]">
                   {lang === 'ar' ? s.titleAr : lang === 'fr' ? s.titleFr : s.titleEn}
                 </h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -507,20 +507,20 @@ export function UserCommerceSections(props: {
               </div>
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
+                  <div className="rounded-lg bg-slate-50 p-3">
                     <div className="text-[11px] text-slate-500">{lang === 'ar' ? 'سعر الخدمة' : 'Service Price'}</div>
-                    <div className="font-extrabold text-[#0F2854] tabular-nums">{s.sellingPriceFormatted}</div>
+                    <div className="font-semibold text-[#0A3A35] tabular-nums">{s.sellingPriceFormatted}</div>
                   </div>
-                  <div className="rounded-xl bg-emerald-50 p-3">
+                  <div className="rounded-lg bg-emerald-50 p-3">
                     <div className="text-[11px] text-emerald-700 font-bold">{lang === 'ar' ? 'عمولتك' : 'Commission'}</div>
-                    <div className="font-extrabold text-emerald-800 tabular-nums">{s.affiliateCommissionFormatted}</div>
+                    <div className="font-semibold text-emerald-800 tabular-nums">{s.affiliateCommissionFormatted}</div>
                   </div>
                 </div>
                 <button
                   type="button"
                   disabled={busyId === s.id}
                   onClick={() => generateLink('service', s.id)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
                 >
                   <Link2 className="w-3.5 h-3.5" />
                   <span>{lang === 'ar' ? 'إنشاء رابط تسويق الخدمة' : 'Create Service Affiliate Link'}</span>
@@ -536,7 +536,7 @@ export function UserCommerceSections(props: {
   // Affiliate Links, Marketer Stats & Order Tracking Tab
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-extrabold text-[#0F2854]">
+      <h1 className="text-2xl font-semibold text-[#0A3A35]">
         {lang === 'ar' ? 'روابط التسويق وتتبع الطلبات' : 'Affiliate Links & Order Tracking'}
       </h1>
 
@@ -550,7 +550,7 @@ export function UserCommerceSections(props: {
           ].map((k) => (
             <div key={k.label} className="rounded-2xl bg-white border border-slate-200 p-4">
               <div className="text-[11px] text-slate-500 font-semibold">{k.label}</div>
-              <div className="text-lg font-extrabold text-[#0F2854] mt-1 tabular-nums">{k.val}</div>
+              <div className="text-lg font-semibold text-[#0A3A35] mt-1 tabular-nums">{k.val}</div>
             </div>
           ))}
         </div>
@@ -558,7 +558,7 @@ export function UserCommerceSections(props: {
 
       {/* Affiliate Links Table */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
-        <h2 className="font-extrabold text-base text-[#0F2854]">
+        <h2 className="font-semibold text-base text-[#0A3A35]">
           {lang === 'ar' ? 'روابط وصفحات البيع الخاصة بك' : 'Your Affiliate Links & Storefronts'}
         </h2>
         {links.length === 0 ? (
@@ -582,10 +582,10 @@ export function UserCommerceSections(props: {
               <tbody className="divide-y divide-slate-100">
                 {links.map((l) => (
                   <tr key={l.id}>
-                    <td className="py-2.5 font-bold text-[#0F2854]">
+                    <td className="py-2.5 font-bold text-[#0A3A35]">
                       {lang === 'ar' ? l.targetTitleAr : l.targetTitleEn}
                     </td>
-                    <td className="py-2.5 font-mono text-[#1C4D8D]" dir="ltr">
+                    <td className="py-2.5 font-mono text-[#0F6B5F]" dir="ltr">
                       {l.storefrontPath}
                     </td>
                     <td className="py-2.5 tabular-nums">{l.clicksCount}</td>
@@ -604,7 +604,7 @@ export function UserCommerceSections(props: {
                         </button>
                         <Link
                           href={l.storefrontPath}
-                          className="p-1.5 rounded-lg bg-[#EBF7FC] text-[#1C4D8D] hover:bg-[#BDE8F5]"
+                          className="p-1.5 rounded-lg bg-[#E4F3EC] text-[#0F6B5F] hover:bg-[#BCDFCF]"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </Link>
@@ -621,8 +621,8 @@ export function UserCommerceSections(props: {
       {/* Marketer Orders & Shipment Tracking */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-            <Truck className="w-4 h-4 text-[#1C4D8D]" />
+          <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+            <Truck className="w-4 h-4 text-[#0F6B5F]" />
             <span>{lang === 'ar' ? 'سجل الطلبات وحالة الشحن والعمولات' : 'Orders, Shipments & Commissions'}</span>
           </h2>
           <form onSubmit={handleTrackLookup} className="flex gap-2">
@@ -632,18 +632,18 @@ export function UserCommerceSections(props: {
               placeholder="QF-2026-..."
               value={trackCode}
               onChange={(e) => setTrackCode(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-mono"
             />
-            <button type="submit" className="px-3 py-1.5 rounded-xl bg-[#0F2854] text-white text-xs font-bold">
+            <button type="submit" className="px-3 py-1.5 rounded-lg bg-[#0A3A35] text-white text-xs font-bold">
               {lang === 'ar' ? 'تتبع' : 'Track'}
             </button>
           </form>
         </div>
 
         {trackResult && (
-          <div className="rounded-xl bg-[#EBF7FC] border border-[#BDE8F5] p-3 text-xs flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-bold text-[#0F2854]">
-              <CheckCircle2 className="w-4 h-4 text-[#1C4D8D]" />
+          <div className="rounded-lg bg-[#E4F3EC] border border-[#BCDFCF] p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-bold text-[#0A3A35]">
+              <CheckCircle2 className="w-4 h-4 text-[#0F6B5F]" />
               <span className="font-mono">{String(trackResult.orderNumber)}</span>
               <span>· {String(trackResult.orderStatus)}</span>
               <span>· {String(trackResult.paymentStatus)}</span>
@@ -677,7 +677,7 @@ export function UserCommerceSections(props: {
               <tbody className="divide-y divide-slate-100">
                 {orders.map((o) => (
                   <tr key={o.id}>
-                    <td className="py-2.5 font-mono font-bold text-[#0F2854]" dir="ltr">
+                    <td className="py-2.5 font-mono font-bold text-[#0A3A35]" dir="ltr">
                       {o.orderNumber}
                     </td>
                     <td className="py-2.5">
@@ -687,7 +687,7 @@ export function UserCommerceSections(props: {
                       </div>
                     </td>
                     <td className="py-2.5">
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-[#0F2854]">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-[#0A3A35]">
                         {o.orderStatus}
                       </span>
                     </td>
@@ -695,7 +695,7 @@ export function UserCommerceSections(props: {
                       {o.shipment ? `${o.shipment.carrierName} (${o.shipment.trackingNumber})` : '—'}
                     </td>
                     <td className="py-2.5 text-end">
-                      <div className="font-extrabold text-emerald-700 tabular-nums">
+                      <div className="font-semibold text-emerald-700 tabular-nums">
                         {fmt(o.commissionAmountMinor || o.expectedCommissionMinor)}
                       </div>
                       <div className="text-[10px] text-slate-500">{o.commissionStatus}</div>

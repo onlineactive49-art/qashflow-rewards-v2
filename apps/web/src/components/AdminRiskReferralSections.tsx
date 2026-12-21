@@ -123,7 +123,7 @@ export function AdminRiskReferralSections(props: {
           ].map((k) => (
             <div key={k.label} className="rounded-2xl bg-white border border-slate-200 p-4">
               <div className="text-[11px] text-slate-500 font-semibold">{k.label}</div>
-              <div className="text-xl font-extrabold text-[#0F2854] mt-1 tabular-nums">{k.val}</div>
+              <div className="text-xl font-semibold text-[#0A3A35] mt-1 tabular-nums">{k.val}</div>
             </div>
           ))}
         </div>
@@ -152,8 +152,8 @@ export function AdminRiskReferralSections(props: {
           }}
           className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4"
         >
-          <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-            <GitBranch className="w-4 h-4 text-[#1C4D8D]" />
+          <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+            <GitBranch className="w-4 h-4 text-[#0F6B5F]" />
             <span>{lang === 'ar' ? 'إعدادات نسب عمولة الإحالة (المبيعات المؤهلة فقط)' : '3-Level Sales Commission Settings'}</span>
           </h2>
           <div className="grid sm:grid-cols-5 gap-3 items-end">
@@ -164,7 +164,7 @@ export function AdminRiskReferralSections(props: {
                 step="0.5"
                 value={l1Pct}
                 onChange={(e) => setL1Pct(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
               />
             </div>
             <div>
@@ -174,7 +174,7 @@ export function AdminRiskReferralSections(props: {
                 step="0.5"
                 value={l2Pct}
                 onChange={(e) => setL2Pct(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
               />
             </div>
             <div>
@@ -184,7 +184,7 @@ export function AdminRiskReferralSections(props: {
                 step="0.5"
                 value={l3Pct}
                 onChange={(e) => setL3Pct(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
               />
             </div>
             <div>
@@ -193,10 +193,10 @@ export function AdminRiskReferralSections(props: {
                 type="number"
                 value={maxMarginPct}
                 onChange={(e) => setMaxMarginPct(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
               />
             </div>
-            <button type="submit" className="py-2 px-4 rounded-xl bg-[#0F2854] text-white text-xs font-bold">
+            <button type="submit" className="py-2 px-4 rounded-lg bg-[#0A3A35] text-white text-xs font-bold">
               {lang === 'ar' ? 'حفظ النسب' : 'Save Rates'}
             </button>
           </div>
@@ -220,7 +220,7 @@ export function AdminRiskReferralSections(props: {
               {refAnalytics.topSalesLeaders.map((l) => (
                 <tr key={l.userId}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{l.fullName} ({l.countryCode})</div>
+                    <div className="font-bold text-[#0A3A35]">{l.fullName} ({l.countryCode})</div>
                     <div className="font-mono text-[11px] text-slate-500" dir="ltr">{l.email}</div>
                   </td>
                   <td className="p-3 font-bold tabular-nums">{l.teamSize}</td>
@@ -250,14 +250,14 @@ export function AdminRiskReferralSections(props: {
             ].map((k) => (
               <div key={k.label} className="rounded-2xl bg-white border border-slate-200 p-4">
                 <div className="text-[11px] text-slate-500 font-semibold">{k.label}</div>
-                <div className="text-2xl font-extrabold text-[#0F2854] mt-1 tabular-nums">{k.val}</div>
+                <div className="text-2xl font-semibold text-[#0A3A35] mt-1 tabular-nums">{k.val}</div>
               </div>
             ))}
           </div>
         )}
 
-        <div className="rounded-xl bg-[#EBF7FC] border border-[#BDE8F5] px-4 py-3 text-xs text-[#0F2854] flex items-center gap-2 font-bold">
-          <ShieldAlert className="w-4 h-4 text-[#1C4D8D] shrink-0" />
+        <div className="rounded-lg bg-[#E4F3EC] border border-[#BCDFCF] px-4 py-3 text-xs text-[#0A3A35] flex items-center gap-2 font-bold">
+          <ShieldAlert className="w-4 h-4 text-[#0F6B5F] shrink-0" />
           <span>
             {lang === 'ar'
               ? 'سياسة مكافحة الاحتيال: التقييم يعتمد على إشارات متعددة (جهاز مشفّر + سلوك + مرتجعات + حلقات إحالة) ولا يتم إدانة أي مستخدم بسبب IP وحده.'
@@ -279,7 +279,7 @@ export function AdminRiskReferralSections(props: {
               {fraudFlags.map((f) => (
                 <tr key={f.id}>
                   <td className="p-3">
-                    <div className="font-mono font-bold text-[#0F2854]">{f.ruleCode}</div>
+                    <div className="font-mono font-bold text-[#0A3A35]">{f.ruleCode}</div>
                     <span
                       className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         f.severity === 'high' || f.severity === 'critical'
@@ -379,8 +379,8 @@ export function AdminRiskReferralSections(props: {
       }}
       className="rounded-2xl bg-white border border-slate-200 p-6 max-w-2xl space-y-4"
     >
-      <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-        <Bell className="w-4 h-4 text-[#1C4D8D]" />
+      <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+        <Bell className="w-4 h-4 text-[#0F6B5F]" />
         <span>{lang === 'ar' ? 'إرسال إشعار داخل التطبيق للمستخدمين' : 'Dispatch In-App Notifications'}</span>
       </h2>
       <div className="grid sm:grid-cols-2 gap-3">
@@ -389,7 +389,7 @@ export function AdminRiskReferralSections(props: {
           <select
             value={notifCategory}
             onChange={(e) => setNotifCategory(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             <option value="announcement">إعلان عام (Announcement)</option>
             <option value="commerce">تحديثات المنتجات والطلبات</option>
@@ -407,7 +407,7 @@ export function AdminRiskReferralSections(props: {
             placeholder="ALL"
             value={notifCountry}
             onChange={(e) => setNotifCountry(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono uppercase"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono uppercase"
           />
         </div>
       </div>
@@ -418,7 +418,7 @@ export function AdminRiskReferralSections(props: {
           required
           value={notifTitle}
           onChange={(e) => setNotifTitle(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
+          className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm"
         />
       </div>
       <div>
@@ -428,12 +428,12 @@ export function AdminRiskReferralSections(props: {
           rows={4}
           value={notifBody}
           onChange={(e) => setNotifBody(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
+          className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm"
         />
       </div>
       <button
         type="submit"
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
       >
         <Send className="w-4 h-4" />
         <span>{lang === 'ar' ? 'إرسال الإشعار الآن' : 'Send Notification'}</span>

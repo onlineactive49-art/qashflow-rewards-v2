@@ -265,7 +265,7 @@ export function AdminCommerceSections(props: {
               placeholder="sup_tn_01"
               value={supCode}
               onChange={(e) => setSupCode(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
             />
           </div>
           <div>
@@ -275,7 +275,7 @@ export function AdminCommerceSections(props: {
               required
               value={supName}
               onChange={(e) => setSupName(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
             />
           </div>
           <div>
@@ -283,7 +283,7 @@ export function AdminCommerceSections(props: {
             <select
               value={supType}
               onChange={(e) => setSupType(e.target.value as 'admin_internal' | 'external_api')}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
             >
               <option value="admin_internal">Admin Internal</option>
               <option value="external_api">External API</option>
@@ -294,7 +294,7 @@ export function AdminCommerceSections(props: {
             <select
               value={supScope}
               onChange={(e) => setSupScope(e.target.value as 'physical' | 'digital' | 'service' | 'mixed')}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
             >
               <option value="physical">Physical</option>
               <option value="digital">Digital</option>
@@ -304,7 +304,7 @@ export function AdminCommerceSections(props: {
           </div>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl bg-[#0F2854] text-white text-xs font-bold"
+            className="inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg bg-[#0A3A35] text-white text-xs font-bold"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'إضافة مورد' : 'Add Supplier'}</span>
@@ -325,7 +325,7 @@ export function AdminCommerceSections(props: {
               {suppliers.map((s) => (
                 <tr key={s.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{s.name}</div>
+                    <div className="font-bold text-[#0A3A35]">{s.name}</div>
                     <div className="font-mono text-[11px] text-slate-500">{s.code}</div>
                   </td>
                   <td className="p-3 font-mono">
@@ -381,7 +381,7 @@ export function AdminCommerceSections(props: {
             placeholder="SKU (e.g. QF-01)"
             value={prodSku}
             onChange={(e) => setProdSku(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="text"
@@ -390,7 +390,7 @@ export function AdminCommerceSections(props: {
             placeholder="slug-name"
             value={prodSlug}
             onChange={(e) => setProdSlug(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="text"
@@ -398,7 +398,7 @@ export function AdminCommerceSections(props: {
             placeholder={lang === 'ar' ? 'العنوان بالعربية' : 'Arabic Title'}
             value={prodTitleAr}
             onChange={(e) => setProdTitleAr(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="text"
@@ -406,12 +406,12 @@ export function AdminCommerceSections(props: {
             placeholder="English Title"
             value={prodTitleEn}
             onChange={(e) => setProdTitleEn(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <select
             value={prodSupplierId}
             onChange={(e) => setProdSupplierId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             {suppliers.map((s) => (
               <option key={s.id} value={s.id}>
@@ -422,7 +422,7 @@ export function AdminCommerceSections(props: {
           <select
             value={prodCategoryId}
             onChange={(e) => setProdCategoryId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             {filteredCats.map((c) => (
               <option key={c.id} value={c.id}>
@@ -437,7 +437,7 @@ export function AdminCommerceSections(props: {
               placeholder="Cost ¢"
               value={prodCost}
               onChange={(e) => setProdCost(e.target.value)}
-              className="rounded-xl border border-slate-200 px-2 py-2 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-2 py-2 text-xs font-mono"
             />
             <input
               type="number"
@@ -445,7 +445,7 @@ export function AdminCommerceSections(props: {
               placeholder="Price ¢"
               value={prodPrice}
               onChange={(e) => setProdPrice(e.target.value)}
-              className="rounded-xl border border-slate-200 px-2 py-2 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-2 py-2 text-xs font-mono"
             />
             <input
               type="number"
@@ -453,7 +453,7 @@ export function AdminCommerceSections(props: {
               placeholder="Comm ¢"
               value={prodComm}
               onChange={(e) => setProdComm(e.target.value)}
-              className="rounded-xl border border-slate-200 px-2 py-2 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-2 py-2 text-xs font-mono"
             />
           </div>
           <div className="flex gap-2">
@@ -464,12 +464,12 @@ export function AdminCommerceSections(props: {
                 placeholder="Stock"
                 value={prodStock}
                 onChange={(e) => setProdStock(e.target.value)}
-                className="w-20 rounded-xl border border-slate-200 px-2 py-2 text-xs font-mono"
+                className="w-20 rounded-lg border border-slate-200 px-2 py-2 text-xs font-mono"
               />
             )}
             <button
               type="submit"
-              className="flex-1 inline-flex items-center justify-center gap-1 py-2 rounded-xl bg-[#0F2854] text-white text-xs font-bold"
+              className="flex-1 inline-flex items-center justify-center gap-1 py-2 rounded-lg bg-[#0A3A35] text-white text-xs font-bold"
             >
               {section === 'physical' ? <ShoppingBag className="w-3.5 h-3.5" /> : <Package className="w-3.5 h-3.5" />}
               <span>{lang === 'ar' ? 'نشر المنتج' : 'Publish'}</span>
@@ -492,7 +492,7 @@ export function AdminCommerceSections(props: {
               {rows.map((p) => (
                 <tr key={p.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{p.titleAr}</div>
+                    <div className="font-bold text-[#0A3A35]">{p.titleAr}</div>
                     <div className="font-mono text-[11px] text-slate-500">
                       {p.sku} · {p.supplierName} {p.stockQuantity !== null ? `· Stock ${p.stockQuantity}` : ''}
                     </div>
@@ -504,7 +504,7 @@ export function AdminCommerceSections(props: {
                     ${(p.sellerCommissionMinor / 100).toFixed(2)}
                   </td>
                   <td className="p-3">
-                    <span className="px-2 py-0.5 rounded-full bg-[#EBF7FC] text-[#1C4D8D] font-bold">{p.status}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#E4F3EC] text-[#0F6B5F] font-bold">{p.status}</span>
                   </td>
                   <td className="p-3 text-end">
                     <button
@@ -535,7 +535,7 @@ export function AdminCommerceSections(props: {
     const srvCats = categories.filter((c) => c.catalogType === 'service');
     return (
       <div className="space-y-5">
-        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-900 font-bold flex items-center gap-2">
+        <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-900 font-bold flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 shrink-0" />
           <span>
             {lang === 'ar'
@@ -552,7 +552,7 @@ export function AdminCommerceSections(props: {
             placeholder="service-slug"
             value={prodSlug}
             onChange={(e) => setProdSlug(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="text"
@@ -560,7 +560,7 @@ export function AdminCommerceSections(props: {
             placeholder={lang === 'ar' ? 'اسم الخدمة بالعربية' : 'Arabic Title'}
             value={prodTitleAr}
             onChange={(e) => setProdTitleAr(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="text"
@@ -568,12 +568,12 @@ export function AdminCommerceSections(props: {
             placeholder="English Title"
             value={prodTitleEn}
             onChange={(e) => setProdTitleEn(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <select
             value={prodCategoryId}
             onChange={(e) => setProdCategoryId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             {srvCats.map((c) => (
               <option key={c.id} value={c.id}>
@@ -587,7 +587,7 @@ export function AdminCommerceSections(props: {
             placeholder="Provider Cost ¢"
             value={prodCost}
             onChange={(e) => setProdCost(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="number"
@@ -595,7 +595,7 @@ export function AdminCommerceSections(props: {
             placeholder="Selling Price ¢"
             value={prodPrice}
             onChange={(e) => setProdPrice(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="number"
@@ -603,9 +603,9 @@ export function AdminCommerceSections(props: {
             placeholder="Affiliate Comm ¢"
             value={prodComm}
             onChange={(e) => setProdComm(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
-          <button type="submit" className="rounded-xl bg-[#0F2854] text-white text-xs font-bold py-2">
+          <button type="submit" className="rounded-lg bg-[#0A3A35] text-white text-xs font-bold py-2">
             {lang === 'ar' ? 'اعتماد ونشر الخدمة' : 'Approve & Publish'}
           </button>
         </form>
@@ -624,7 +624,7 @@ export function AdminCommerceSections(props: {
               {services.map((s) => (
                 <tr key={s.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{s.titleAr}</div>
+                    <div className="font-bold text-[#0A3A35]">{s.titleAr}</div>
                     <div className="font-mono text-[11px] text-slate-500">
                       {s.slug} · {s.deliveryTimeHours}h
                     </div>
@@ -669,7 +669,7 @@ export function AdminCommerceSections(props: {
             onMutated();
             notify(true, `Cleared due commissions for ${res.data.ordersProcessed} order(s)`);
           }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>{lang === 'ar' ? 'تصفية العمولات المستحقة الآن' : 'Clear Due Commissions'}</span>
@@ -677,7 +677,7 @@ export function AdminCommerceSections(props: {
       </div>
 
       {issuedDownloadUrl && (
-        <div className="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs text-indigo-900 flex items-center justify-between gap-3">
+        <div className="rounded-lg bg-indigo-50 border border-indigo-200 p-3 text-xs text-indigo-900 flex items-center justify-between gap-3">
           <div>
             <strong>{lang === 'ar' ? 'تم إصدار رابط التحميل الرقمي المحمي:' : 'Private Digital Download Issued:'}</strong>{' '}
             <code className="font-mono break-all" dir="ltr">
@@ -705,7 +705,7 @@ export function AdminCommerceSections(props: {
             {orders.map((o) => (
               <tr key={o.id}>
                 <td className="p-3">
-                  <div className="font-mono font-bold text-[#0F2854]" dir="ltr">
+                  <div className="font-mono font-bold text-[#0A3A35]" dir="ltr">
                     {o.orderNumber}
                   </div>
                   <div className="text-[11px] text-slate-500">
@@ -719,7 +719,7 @@ export function AdminCommerceSections(props: {
                   </div>
                 </td>
                 <td className="p-3">
-                  <span className="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-[#0F2854]">{o.orderStatus}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-[#0A3A35]">{o.orderStatus}</span>
                   <div className="text-[10px] text-slate-500 mt-1">
                     {o.paymentMethod} · {o.paymentStatus}
                   </div>
@@ -770,7 +770,7 @@ export function AdminCommerceSections(props: {
                           await loadData();
                           notify(true, 'Shipment dispatched');
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EBF7FC] text-[#1C4D8D] font-bold"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E4F3EC] text-[#0F6B5F] font-bold"
                       >
                         <Truck className="w-3 h-3" />
                         <span>شحن</span>
@@ -828,7 +828,7 @@ export function AdminCommerceSections(props: {
                           onMutated();
                           notify(true, 'Pending commission cleared to Available!');
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-[#0F2854] text-white font-bold"
+                        className="px-2.5 py-1 rounded-lg bg-[#0A3A35] text-white font-bold"
                       >
                         تحرير العمولة
                       </button>

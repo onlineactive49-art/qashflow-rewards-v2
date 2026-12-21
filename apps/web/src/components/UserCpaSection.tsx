@@ -89,7 +89,7 @@ export function UserCpaSection(props: {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F2854]">
+          <h1 className="text-2xl font-semibold text-[#0A3A35]">
             {lang === 'ar' ? 'المهام وعروض CPA المتاحة لبلدك' : 'CPA Offers & Online Tasks'}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -112,10 +112,10 @@ export function UserCpaSection(props: {
       )}
 
       {activeClick && (
-        <div className="rounded-2xl bg-[#EBF7FC] border border-[#BDE8F5] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl bg-[#E4F3EC] border border-[#BCDFCF] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="space-y-1">
-            <div className="font-extrabold text-[#0F2854] flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1C4D8D]" />
+            <div className="font-semibold text-[#0A3A35] flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#0F6B5F]" />
               <span>{lang === 'ar' ? 'معرّف التتبع جاهز:' : 'Click Tracking Ready:'}</span>
               <code className="font-mono">{activeClick.clickId}</code>
             </div>
@@ -129,7 +129,7 @@ export function UserCpaSection(props: {
             href={activeClick.trackingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2854] text-white font-bold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A3A35] text-white font-bold"
           >
             <span>{lang === 'ar' ? 'فتح العرض الآن' : 'Open Offer'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -139,8 +139,8 @@ export function UserCpaSection(props: {
 
       {cpaEnabled && offers.length === 0 ? (
         <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center space-y-2">
-          <Compass className="w-8 h-8 text-[#1C4D8D] mx-auto" />
-          <div className="font-extrabold text-[#0F2854]">
+          <Compass className="w-8 h-8 text-[#0F6B5F] mx-auto" />
+          <div className="font-semibold text-[#0A3A35]">
             {lang === 'ar' ? 'لا توجد عروض CPA نشطة لدولتك حالياً' : 'No active CPA offers for your country right now'}
           </div>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -155,14 +155,14 @@ export function UserCpaSection(props: {
             <div key={o.id} className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EBF7FC] text-[#1C4D8D] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E4F3EC] text-[#0F6B5F] font-bold">
                     {o.networkName} · {o.platform}
                   </span>
                   <span className="text-slate-500 font-semibold">
                     {lang === 'ar' ? `تحقق: ${o.holdDays} أيام` : `Hold: ${o.holdDays}d`}
                   </span>
                 </div>
-                <h2 className="font-extrabold text-base text-[#0F2854]">
+                <h2 className="font-semibold text-base text-[#0A3A35]">
                   {lang === 'ar' ? o.titleAr : lang === 'fr' ? o.titleFr : o.titleEn}
                 </h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -172,13 +172,13 @@ export function UserCpaSection(props: {
               <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                 <div>
                   <div className="text-[10px] text-slate-500">{lang === 'ar' ? 'مكافأتك' : 'Your Reward'}</div>
-                  <div className="text-lg font-extrabold text-emerald-700 tabular-nums">{o.userRewardFormatted}</div>
+                  <div className="text-lg font-semibold text-emerald-700 tabular-nums">{o.userRewardFormatted}</div>
                 </div>
                 <button
                   type="button"
                   disabled={busyId === o.id}
                   onClick={() => startOffer(o.id)}
-                  className="px-4 py-2 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+                  className="px-4 py-2 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
                 >
                   {busyId === o.id ? '...' : lang === 'ar' ? 'ابدأ المهمة' : 'Start Task'}
                 </button>
@@ -190,8 +190,8 @@ export function UserCpaSection(props: {
 
       {/* User Conversion History */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
-        <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-          <Info className="w-4 h-4 text-[#1C4D8D]" />
+        <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+          <Info className="w-4 h-4 text-[#0F6B5F]" />
           <span>{lang === 'ar' ? 'سجل تحويلات CPA الخاصة بك' : 'Your CPA Conversion History'}</span>
         </h2>
         {conversions.length === 0 ? (
@@ -212,7 +212,7 @@ export function UserCpaSection(props: {
               <tbody className="divide-y divide-slate-100">
                 {conversions.map((c) => (
                   <tr key={c.id}>
-                    <td className="py-2.5 font-bold text-[#0F2854]">
+                    <td className="py-2.5 font-bold text-[#0A3A35]">
                       {lang === 'ar' ? c.offerTitleAr : c.offerTitleEn}
                     </td>
                     <td className="py-2.5 text-slate-500">{c.networkName}</td>
@@ -229,7 +229,7 @@ export function UserCpaSection(props: {
                         {c.status}
                       </span>
                     </td>
-                    <td className="py-2.5 text-end font-extrabold tabular-nums">{fmt(c.userRewardMinor)}</td>
+                    <td className="py-2.5 text-end font-semibold tabular-nums">{fmt(c.userRewardMinor)}</td>
                   </tr>
                 ))}
               </tbody>

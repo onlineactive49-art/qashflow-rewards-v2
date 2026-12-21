@@ -82,6 +82,7 @@ interface OverviewData {
     ledgerEntriesCount: number;
     walletMismatches: number;
   };
+  recentAuditLogs?: Array<{ id: string; actorType: string; action: string; resourceType: string; resourceId: string; createdAt: string }>;
 }
 
 interface AdminUserRow {
@@ -111,6 +112,16 @@ interface AuditRow {
   resourceType: string;
   resourceId: string;
   createdAt: string;
+}
+
+function AdminMark({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
+      <rect width="40" height="40" rx="11" fill="rgba(255,255,255,0.1)" />
+      <circle cx="19" cy="19" r="9.5" fill="none" stroke="#FFB020" strokeWidth="4" />
+      <path d="M24.5 24.5 L31 31" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 export function AdminDashboard() {
@@ -230,175 +241,248 @@ export function AdminDashboard() {
   }
 
   if (!authed) {
+    const isBootstrap = bootstrapped === false;
     return (
-      <div className="min-h-screen bg-[#0F2854] flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl space-y-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#0F2854] text-white flex items-center justify-center">
-                <KeyRound className="w-5 h-5" />
-              </div>
+      <div className="on-ink min-h-screen bg-ink flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="relative w-full max-w-sm">
+          <div className="flex items-center justify-between mb-6 text-white">
+            <div className="flex items-center gap-2.5">
+              <AdminMark className="w-9 h-9" />
               <div>
-                <div className="font-extrabold text-[#0F2854]">QashFlow V2 Admin</div>
-                <div className="text-xs text-slate-500">Central Operations Console · RBAC</div>
+                <div className="font-semibold leading-tight" dir="ltr">QashFlow</div>
+                <div className="text-xs text-white/60">{lang === 'ar' ? 'لوحة التشغيل' : 'Operations console'}</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="px-2.5 py-1.5 rounded-lg bg-[#EBF7FC] text-[#1C4D8D] text-xs font-bold"
+              className="px-2.5 py-1.5 rounded-lg border border-white/20 text-white/80 text-xs hover:bg-white/10"
             >
-              {lang.toUpperCase()}
+              {lang === 'ar' ? 'English' : 'العربية'}
             </button>
           </div>
 
-          <h1 className="text-xl font-extrabold text-[#0F2854]">
-            {bootstrapped === false
-              ? lang === 'ar'
-                ? 'تهيئة المدير العام الأول (Super Admin)'
-                : 'Bootstrap Primary Super Admin'
-              : lang === 'ar'
-                ? 'تسجيل دخول لوحة التحكم المركزية'
-                : 'Central Admin Sign In'}
-          </h1>
-
-          {toast && (
-            <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 text-xs font-bold">
-              {toast.msg}
+          <div className="rounded-2xl bg-white p-7 space-y-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)]">
+            <div>
+              <h1 className="text-xl font-semibold text-ink">
+                {isBootstrap
+                  ? lang === 'ar'
+                    ? 'إنشاء حساب المدير العام'
+                    : 'Create the super admin account'
+                  : lang === 'ar'
+                    ? 'دخول فريق الإدارة'
+                    : 'Admin sign in'}
+              </h1>
+              {isBootstrap && (
+                <p className="text-sm text-slate-500 mt-1">
+                  {lang === 'ar'
+                    ? 'لا يوجد مدير بعد. أول حساب يُنشأ هنا يحصل على كل الصلاحيات.'
+                    : 'No admin exists yet. The first account created here gets full access.'}
+                </p>
+              )}
             </div>
-          )}
 
-          <form onSubmit={handleAdminAuth} className="space-y-4">
-            <input
-              type="email"
-              required
-              dir="ltr"
-              placeholder="admin@qashflow.app"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-            />
-            <input
-              type="password"
-              required
-              minLength={10}
-              dir="ltr"
-              placeholder="Password (10+ chars)"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
-            />
-            <button
-              type="submit"
-              disabled={authBusy}
-              className="w-full py-3 rounded-xl bg-[#1C4D8D] hover:bg-[#163E73] text-white font-bold text-sm"
-            >
-              {authBusy ? '...' : bootstrapped === false ? 'إنشاء Super Admin' : 'دخول الإدارة'}
-            </button>
-          </form>
+            {toast && (
+              <div role="alert" className="rounded-lg bg-coral-soft text-coral px-4 py-2.5 text-sm">
+                {toast.msg}
+              </div>
+            )}
 
-          <Link href="/" className="block text-center text-xs font-semibold text-slate-500 hover:text-[#0F2854]">
-            ← العودة لتطبيق المستخدمين
+            <form onSubmit={handleAdminAuth} className="space-y-4">
+              <div>
+                <label htmlFor="adm-email" className="block text-sm font-medium text-ink mb-1.5">
+                  {lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}
+                </label>
+                <input
+                  id="adm-email"
+                  type="email"
+                  required
+                  dir="ltr"
+                  autoComplete="username"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <label htmlFor="adm-pass" className="block text-sm font-medium text-ink mb-1.5">
+                  {lang === 'ar' ? 'كلمة المرور (10 أحرف على الأقل)' : 'Password (10+ characters)'}
+                </label>
+                <input
+                  id="adm-pass"
+                  type="password"
+                  required
+                  minLength={10}
+                  dir="ltr"
+                  autoComplete={isBootstrap ? 'new-password' : 'current-password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={authBusy}
+                className="w-full py-3 rounded-lg bg-ink hover:bg-ink-soft text-white font-semibold text-sm disabled:opacity-60"
+              >
+                {authBusy
+                  ? '…'
+                  : isBootstrap
+                    ? lang === 'ar'
+                      ? 'إنشاء الحساب'
+                      : 'Create account'
+                    : lang === 'ar'
+                      ? 'دخول'
+                      : 'Sign in'}
+              </button>
+            </form>
+          </div>
+
+          <Link href="/" className="block text-center mt-5 text-sm text-white/60 hover:text-white">
+            {lang === 'ar' ? 'الذهاب إلى تطبيق المستخدمين' : 'Go to the user app'}
           </Link>
         </div>
       </div>
     );
   }
 
+  const L = (ar: string, en: string) => (lang === 'ar' ? ar : en);
   const tabs: Array<{ key: AdminSection; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-    { key: 'overview', label: lang === 'ar' ? 'النظرة العامة' : 'Overview', icon: LayoutDashboard },
-    { key: 'users', label: lang === 'ar' ? 'المستخدمون' : 'Users', icon: Users },
-    { key: 'suppliers', label: lang === 'ar' ? 'الموردون (Suppliers)' : 'Suppliers', icon: Store },
-    { key: 'physical', label: lang === 'ar' ? 'المنتجات الملموسة' : 'Physical Products', icon: ShoppingBag },
-    { key: 'digital', label: lang === 'ar' ? 'المنتجات الرقمية' : 'Digital Products', icon: Package },
-    { key: 'services', label: lang === 'ar' ? 'الخدمات الرقمية' : 'Digital Services', icon: Briefcase },
-    { key: 'orders', label: lang === 'ar' ? 'الطلبات والعمولات' : 'Orders & Commissions', icon: Truck },
-    { key: 'cpa_networks', label: lang === 'ar' ? 'شبكات CPA' : 'CPA Networks', icon: Compass },
-    { key: 'cpa_offers', label: lang === 'ar' ? 'عروض CPA' : 'CPA Offers', icon: Compass },
-    { key: 'cpa_conversions', label: lang === 'ar' ? 'تحويلات CPA' : 'CPA Conversions', icon: CheckCircle2 },
-    { key: 'advertising', label: lang === 'ar' ? 'إدارة الإعلانات' : 'Advertising', icon: Megaphone },
-    { key: 'pixels_seo', label: lang === 'ar' ? 'البكسل و SEO' : 'Pixels & SEO', icon: BarChart3 },
-    { key: 'referrals', label: lang === 'ar' ? 'الإحالات والعمولات (3L)' : 'Referrals (3L)', icon: GitBranch },
-    { key: 'fraud', label: lang === 'ar' ? 'مكافحة الاحتيال' : 'Anti-Fraud & Risk', icon: ShieldAlert },
-    { key: 'withdrawals', label: lang === 'ar' ? 'طلبات السحب' : 'Withdrawals', icon: Banknote },
-    { key: 'payments', label: lang === 'ar' ? 'وسائل الدفع' : 'Payment Providers', icon: CreditCard },
-    { key: 'notifications', label: lang === 'ar' ? 'الإشعارات' : 'Notifications', icon: Bell },
-    { key: 'support_ops', label: lang === 'ar' ? 'الدعم والبريد والترجمة' : 'Support / Email / i18n', icon: HelpCircle },
-    { key: 'countries', label: lang === 'ar' ? 'الدول' : 'Countries', icon: Globe },
-    { key: 'currencies', label: lang === 'ar' ? 'العملات وأسعار الصرف' : 'Currencies', icon: Coins },
-    { key: 'wallets', label: lang === 'ar' ? 'المحافظ والدفتر المزدوج' : 'Wallets & Ledger', icon: Wallet },
-    { key: 'roles', label: lang === 'ar' ? 'الأدوار والصلاحيات (RBAC)' : 'Admin RBAC', icon: Shield },
-    { key: 'audit', label: lang === 'ar' ? 'سجل التدقيق (Audit Logs)' : 'Audit Logs', icon: FileSearch },
-    { key: 'settings', label: lang === 'ar' ? 'إعدادات النظام' : 'System Settings', icon: Settings },
+    { key: 'overview', label: L('النظرة العامة', 'Overview'), icon: LayoutDashboard },
+    { key: 'users', label: L('المستخدمون', 'Users'), icon: Users },
+    { key: 'suppliers', label: L('الموردون', 'Suppliers'), icon: Store },
+    { key: 'physical', label: L('المنتجات الملموسة', 'Physical products'), icon: ShoppingBag },
+    { key: 'digital', label: L('المنتجات الرقمية', 'Digital products'), icon: Package },
+    { key: 'services', label: L('الخدمات الرقمية', 'Digital services'), icon: Briefcase },
+    { key: 'orders', label: L('الطلبات والعمولات', 'Orders & commissions'), icon: Truck },
+    { key: 'cpa_networks', label: L('شبكات CPA', 'CPA networks'), icon: Compass },
+    { key: 'cpa_offers', label: L('عروض CPA', 'CPA offers'), icon: Compass },
+    { key: 'cpa_conversions', label: L('تحويلات CPA', 'CPA conversions'), icon: CheckCircle2 },
+    { key: 'advertising', label: L('الإعلانات', 'Advertising'), icon: Megaphone },
+    { key: 'pixels_seo', label: L('البكسل و SEO', 'Pixels & SEO'), icon: BarChart3 },
+    { key: 'referrals', label: L('الإحالات', 'Referrals'), icon: GitBranch },
+    { key: 'fraud', label: L('مكافحة الاحتيال', 'Fraud & risk'), icon: ShieldAlert },
+    { key: 'withdrawals', label: L('طلبات السحب', 'Withdrawals'), icon: Banknote },
+    { key: 'payments', label: L('وسائل الدفع', 'Payment providers'), icon: CreditCard },
+    { key: 'wallets', label: L('المحافظ والدفتر', 'Wallets & ledger'), icon: Wallet },
+    { key: 'notifications', label: L('الإشعارات', 'Notifications'), icon: Bell },
+    { key: 'support_ops', label: L('الدعم والبريد والترجمة', 'Support, email & i18n'), icon: HelpCircle },
+    { key: 'countries', label: L('الدول', 'Countries'), icon: Globe },
+    { key: 'currencies', label: L('العملات وأسعار الصرف', 'Currencies & rates'), icon: Coins },
+    { key: 'roles', label: L('الأدوار والصلاحيات', 'Roles & permissions'), icon: Shield },
+    { key: 'audit', label: L('سجل التدقيق', 'Audit log'), icon: FileSearch },
+    { key: 'settings', label: L('إعدادات النظام', 'System settings'), icon: Settings },
   ];
+  const tabByKey = new Map(tabs.map((x) => [x.key, x]));
+  const tabGroups: Array<{ label: string | null; keys: AdminSection[] }> = [
+    { label: null, keys: ['overview', 'users'] },
+    { label: L('التجارة', 'Commerce'), keys: ['suppliers', 'physical', 'digital', 'services', 'orders'] },
+    { label: L('المهام والتسويق', 'Tasks & marketing'), keys: ['cpa_networks', 'cpa_offers', 'cpa_conversions', 'advertising', 'pixels_seo', 'referrals'] },
+    { label: L('الأموال والمخاطر', 'Money & risk'), keys: ['withdrawals', 'payments', 'wallets', 'fraud'] },
+    { label: L('المنصة', 'Platform'), keys: ['notifications', 'support_ops', 'countries', 'currencies', 'roles', 'audit', 'settings'] },
+  ];
+  const badges: Partial<Record<AdminSection, number>> = overview
+    ? { withdrawals: overview.kpis.pendingPayouts, fraud: overview.kpis.openFraudFlags }
+    : {};
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
-      <aside className="hidden md:flex w-64 shrink-0 bg-[#0F2854] text-white flex-col justify-between p-4 sticky top-0 h-screen overflow-y-auto">
-        <div>
-          <div className="px-3 py-3 mb-4 border-b border-white/10">
-            <div className="font-extrabold text-base">QashFlow V2 Admin</div>
-            <div className="text-[11px] text-[#BDE8F5]">Phase 5 Full Operations Console</div>
+    <div className="min-h-screen bg-paper flex">
+      <aside className="on-ink hidden md:flex w-64 shrink-0 bg-ink text-white flex-col justify-between sticky top-0 h-screen overflow-y-auto">
+        <div className="p-4">
+          <div className="flex items-center gap-2.5 px-2 pt-1 pb-5">
+            <AdminMark className="w-9 h-9" />
+            <div>
+              <div className="font-semibold leading-tight" dir="ltr">QashFlow</div>
+              <div className="text-xs text-white/55">{L('لوحة التشغيل', 'Operations console')}</div>
+            </div>
           </div>
-          <nav className="space-y-1">
-            {tabs.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setSection(item.key)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold ${
-                    section === item.key ? 'bg-[#1C4D8D] text-white' : 'text-slate-300 hover:bg-white/10'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+          <nav className="space-y-4" aria-label="Admin">
+            {tabGroups.map((g) => (
+              <div key={g.label || 'root'}>
+                {g.label && <div className="px-3 pb-1 text-xs text-mint-line/60">{g.label}</div>}
+                <div className="space-y-0.5">
+                  {g.keys.map((k) => {
+                    const item = tabByKey.get(k);
+                    if (!item) return null;
+                    const Icon = item.icon;
+                    const active = section === item.key;
+                    const badge = badges[item.key];
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onClick={() => setSection(item.key)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`relative w-full flex items-center gap-2.5 px-3 py-[7px] rounded-lg text-sm transition-colors ${
+                          active ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                        }`}
+                      >
+                        {active && <span aria-hidden="true" className="absolute inset-y-1.5 start-0 w-[3px] rounded-full bg-saffron" />}
+                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-saffron' : ''}`} />
+                        <span className="flex-1 text-start">{item.label}</span>
+                        {!!badge && badge > 0 && (
+                          <span className="min-w-[20px] h-5 px-1.5 grid place-items-center rounded-full bg-saffron text-ink text-[11px] font-bold tabular-nums">
+                            {badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            localStorage.removeItem('qf_v2_admin_access');
-            localStorage.removeItem('qf_v2_admin_refresh');
-            setAuthed(false);
-          }}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>{lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'}</span>
-        </button>
+        <div className="p-4 border-t border-white/10">
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.removeItem('qf_v2_admin_access');
+              localStorage.removeItem('qf_v2_admin_refresh');
+              setAuthed(false);
+            }}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>{L('تسجيل الخروج', 'Sign out')}</span>
+          </button>
+        </div>
       </aside>
 
-      <main className="flex-1 p-5 sm:p-8 max-w-6xl mx-auto space-y-6">
+      <main className="flex-1 min-w-0 p-5 sm:p-8 max-w-6xl mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-extrabold text-[#0F2854]">
-            {tabs.find((x) => x.key === section)?.label}
-          </h1>
-          <div className="flex gap-2">
+          <h1 className="text-2xl font-semibold text-ink">{tabByKey.get(section)?.label}</h1>
+          <div className="flex flex-wrap gap-2">
+            <select
+              aria-label={L('القسم', 'Section')}
+              value={section}
+              onChange={(e) => setSection(e.target.value as AdminSection)}
+              className="md:hidden rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+            >
+              {tabs.map((x) => (
+                <option key={x.key} value={x.key}>
+                  {x.label}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="px-3 py-1.5 rounded-xl bg-[#1C4D8D] text-white text-xs font-bold"
+              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-ink text-sm hover:border-teal"
             >
-              {lang.toUpperCase()}
+              {lang === 'ar' ? 'English' : 'العربية'}
             </button>
-            <Link
-              href="/"
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#0F2854]"
-            >
-              User App
+            <Link href="/" className="whitespace-nowrap px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm text-ink hover:border-teal">
+              {L('تطبيق المستخدمين', 'User app')}
             </Link>
           </div>
         </div>
 
         {toast && (
           <div
-            className={`rounded-xl px-4 py-3 text-xs font-bold ${
-              toast.ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'
+            role="status"
+            className={`rounded-lg px-4 py-3 text-sm border ${
+              toast.ok ? 'bg-mint text-ink border-mint-line' : 'bg-coral-soft text-coral border-coral/30'
             }`}
           >
             {toast.msg}
@@ -406,45 +490,144 @@ export function AdminDashboard() {
         )}
 
         {section === 'overview' && overview && (
-          <div className="space-y-5">
-            {/* Live Double-Entry Reconciliation Health Banner */}
-            <div
-              className={`rounded-2xl p-5 border flex flex-wrap items-center justify-between gap-4 ${
-                overview.ledgerReconciliation.balanced
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'bg-red-50 border-red-200 text-red-900'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-6 h-6 shrink-0" />
+          <div className="space-y-6">
+            {/* Needs attention: the queues an operator acts on */}
+            <section aria-label={L('يحتاج إلى متابعة', 'Needs attention')} className="grid sm:grid-cols-3 gap-4">
+              {[
+                {
+                  key: 'withdrawals' as AdminSection,
+                  n: overview.kpis.pendingPayouts,
+                  label: L('طلبات سحب بانتظار المراجعة', 'Withdrawals awaiting review'),
+                  empty: L('لا طلبات سحب معلّقة', 'No pending withdrawals'),
+                  icon: Banknote,
+                },
+                {
+                  key: 'fraud' as AdminSection,
+                  n: overview.kpis.openFraudFlags,
+                  label: L('تنبيهات احتيال مفتوحة', 'Open fraud flags'),
+                  empty: L('لا تنبيهات مفتوحة', 'No open flags'),
+                  icon: ShieldAlert,
+                },
+                {
+                  key: 'users' as AdminSection,
+                  n: overview.kpis.suspendedUsers,
+                  label: L('حسابات موقوفة', 'Suspended accounts'),
+                  empty: L('لا حسابات موقوفة', 'No suspended accounts'),
+                  icon: Users,
+                },
+              ].map((q) => {
+                const Icon = q.icon;
+                const hot = q.n > 0;
+                return (
+                  <button
+                    key={q.key}
+                    type="button"
+                    onClick={() => setSection(q.key)}
+                    className={`text-start rounded-2xl p-5 border transition-colors ${
+                      hot ? 'bg-saffron-soft/60 border-saffron/50 hover:border-saffron' : 'bg-white border-slate-200 hover:border-teal'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <Icon className={`w-5 h-5 ${hot ? 'text-saffron-deep' : 'text-slate-400'}`} />
+                      <span className={`type-expanded text-3xl font-semibold ${hot ? 'text-ink' : 'text-slate-300'}`}>{q.n}</span>
+                    </div>
+                    <div className={`mt-3 text-sm ${hot ? 'text-ink font-medium' : 'text-slate-500'}`}>{hot ? q.label : q.empty}</div>
+                  </button>
+                );
+              })}
+            </section>
+
+            {/* Money the platform owes users, with the same flow motif as the user app */}
+            <section className="on-ink rounded-2xl bg-ink text-white p-6 sm:p-7">
+              <div className="flex flex-wrap items-start justify-between gap-6">
                 <div>
-                  <div className="font-extrabold text-sm">
-                    {overview.ledgerReconciliation.balanced
-                      ? 'توازن الدفتر المحاسبي المزدوج سليم 100% (SUM Debits == SUM Credits)'
-                      : 'تحذير: خلل في توازن الدفتر المحاسبي!'}
+                  <div className="text-sm text-mint-line/80">{L('أرصدة المستخدمين الإجمالية', 'Total user balances')}</div>
+                  <div className="type-expanded text-4xl font-semibold mt-2 tabular-nums" dir="ltr">
+                    ${((overview.kpis.totalAvailableMinor + overview.kpis.totalPendingMinor) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
-                  <div className="text-xs opacity-80 font-mono mt-0.5" dir="ltr">
-                    Debits: {overview.ledgerReconciliation.totalDebitsMinor} | Credits:{' '}
-                    {overview.ledgerReconciliation.totalCreditsMinor} | Entries:{' '}
-                    {overview.ledgerReconciliation.ledgerEntriesCount} | Mismatches:{' '}
-                    {overview.ledgerReconciliation.walletMismatches}
-                  </div>
+                </div>
+                <div
+                  className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs ${
+                    overview.ledgerReconciliation.balanced ? 'bg-mint-bright/15 text-mint-line' : 'bg-coral text-white'
+                  }`}
+                  title={`Debits ${overview.ledgerReconciliation.totalDebitsMinor} / Credits ${overview.ledgerReconciliation.totalCreditsMinor} / ${overview.ledgerReconciliation.ledgerEntriesCount} entries`}
+                >
+                  {overview.ledgerReconciliation.balanced ? <CheckCircle2 className="w-4 h-4" /> : <ShieldAlert className="w-4 h-4" />}
+                  {overview.ledgerReconciliation.balanced
+                    ? L('الدفتر متوازن', 'Ledger balanced')
+                    : L(`الدفتر غير متوازن: ${overview.ledgerReconciliation.walletMismatches} فروقات`, `Ledger out of balance: ${overview.ledgerReconciliation.walletMismatches} mismatches`)}
                 </div>
               </div>
-            </div>
+              {(() => {
+                const total = Math.max(1, overview.kpis.totalAvailableMinor + overview.kpis.totalPendingMinor);
+                return (
+                  <>
+                    <div className="mt-6 flex h-3 w-full overflow-hidden rounded-full bg-white/10 gap-[2px]">
+                      <span className="h-full bg-saffron" style={{ width: `${(overview.kpis.totalPendingMinor / total) * 100}%` }} />
+                      <span className="h-full bg-mint-bright" style={{ width: `${(overview.kpis.totalAvailableMinor / total) * 100}%` }} />
+                    </div>
+                    <dl className="mt-4 grid grid-cols-2 gap-6 max-w-md">
+                      <div>
+                        <dt className="flex items-center gap-2 text-xs text-white/70">
+                          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-saffron" />
+                          {L('معلّق (قيد الضمان)', 'Pending (on hold)')}
+                        </dt>
+                        <dd className="mt-1 text-lg font-semibold tabular-nums" dir="ltr">${(overview.kpis.totalPendingMinor / 100).toFixed(2)}</dd>
+                      </div>
+                      <div>
+                        <dt className="flex items-center gap-2 text-xs text-white/70">
+                          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-mint-bright" />
+                          {L('متاح للسحب', 'Available to withdraw')}
+                        </dt>
+                        <dd className="mt-1 text-lg font-semibold tabular-nums" dir="ltr">${(overview.kpis.totalAvailableMinor / 100).toFixed(2)}</dd>
+                      </div>
+                    </dl>
+                  </>
+                );
+              })()}
+            </section>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                { label: 'إجمالي المستخدمين', val: overview.kpis.totalUsers },
-                { label: 'الدول النشطة', val: overview.kpis.activeCountries },
-                { label: 'الرصيد المتاح (USD)', val: `$${(overview.kpis.totalAvailableMinor / 100).toFixed(2)}` },
-                { label: 'الرصيد المعلق (USD)', val: `$${(overview.kpis.totalPendingMinor / 100).toFixed(2)}` },
-              ].map((k) => (
-                <div key={k.label} className="rounded-2xl bg-white border border-slate-200 p-5">
-                  <div className="text-xs text-slate-500 font-semibold">{k.label}</div>
-                  <div className="text-2xl font-extrabold text-[#0F2854] mt-2 tabular-nums">{k.val}</div>
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              <section className="min-w-0 lg:col-span-2 rounded-2xl bg-white border border-slate-200">
+                <h2 className="px-5 pt-4 pb-1 text-sm font-semibold text-ink">{L('المنصة بالأرقام', 'Platform at a glance')}</h2>
+                <dl className="divide-y divide-slate-100">
+                  {[
+                    { label: L('المستخدمون', 'Users'), val: overview.kpis.totalUsers, sub: L(`${overview.kpis.activeUsers} نشط`, `${overview.kpis.activeUsers} active`) },
+                    { label: L('الطلبات', 'Orders'), val: overview.kpis.totalOrders, sub: null },
+                    { label: L('الدول النشطة', 'Active countries'), val: overview.kpis.activeCountries, sub: null },
+                    { label: L('العملات النشطة', 'Active currencies'), val: overview.kpis.activeCurrencies, sub: null },
+                  ].map((k) => (
+                    <div key={k.label} className="px-5 py-3 flex items-baseline justify-between gap-4">
+                      <dt className="text-sm text-slate-600">
+                        {k.label}
+                        {k.sub && <span className="text-xs text-slate-400 ms-2">{k.sub}</span>}
+                      </dt>
+                      <dd className="text-lg font-semibold text-ink tabular-nums">{k.val.toLocaleString()}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section className="min-w-0 lg:col-span-3 rounded-2xl bg-white border border-slate-200 p-5">
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="text-sm font-semibold text-ink">{L('آخر العمليات الإدارية', 'Latest admin activity')}</h2>
+                  <button type="button" onClick={() => setSection('audit')} className="text-sm font-medium text-teal hover:underline">
+                    {L('سجل التدقيق', 'Audit log')}
+                  </button>
                 </div>
-              ))}
+                {(overview.recentAuditLogs || []).length === 0 ? (
+                  <p className="text-sm text-slate-500 py-6 text-center">{L('لا عمليات مسجّلة بعد.', 'No activity recorded yet.')}</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {(overview.recentAuditLogs || []).slice(0, 6).map((a) => (
+                      <li key={a.id} className="py-2.5 flex items-center justify-between gap-3 text-sm">
+                        <span className="font-medium text-ink truncate" dir="ltr">{a.action}</span>
+                        <span className="text-xs text-slate-500 shrink-0 tabular-nums">{new Date(a.createdAt).toLocaleString()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
             </div>
           </div>
         )}
@@ -602,8 +785,8 @@ export function AdminDashboard() {
             {currencies.map((c) => (
               <div key={c.code} className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-[#0F2854]">{c.code} — {c.nameAr}</span>
-                  <span className="text-xs px-2 py-0.5 rounded bg-[#EBF7FC] text-[#1C4D8D] font-bold">
+                  <span className="font-semibold text-[#0A3A35]">{c.code} — {c.nameAr}</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-[#E4F3EC] text-[#0F6B5F] font-bold">
                     {c.decimalPlaces} dec
                   </span>
                 </div>
@@ -617,7 +800,7 @@ export function AdminDashboard() {
 
         {section === 'wallets' && (
           <form onSubmit={handleLedgerAdjust} className="rounded-2xl bg-white border border-slate-200 p-6 max-w-xl space-y-4">
-            <h2 className="font-extrabold text-base text-[#0F2854]">
+            <h2 className="font-semibold text-base text-[#0A3A35]">
               قيد تسوية محاسبي مزدوج (Double-Entry Admin Adjustment)
             </h2>
             <div>
@@ -625,7 +808,7 @@ export function AdminDashboard() {
               <select
                 value={adjUserId}
                 onChange={(e) => setAdjUserId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm"
               >
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -638,7 +821,7 @@ export function AdminDashboard() {
               <select
                 value={adjBucket}
                 onChange={(e) => setAdjBucket(e.target.value as 'AVAILABLE' | 'PENDING' | 'POINTS')}
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
+                className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm"
               >
                 <option value="AVAILABLE">Available</option>
                 <option value="PENDING">Pending</option>
@@ -647,7 +830,7 @@ export function AdminDashboard() {
               <select
                 value={adjDir}
                 onChange={(e) => setAdjDir(e.target.value as 'credit' | 'debit')}
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
+                className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm"
               >
                 <option value="credit">Credit (+)</option>
                 <option value="debit">Debit (-)</option>
@@ -658,7 +841,7 @@ export function AdminDashboard() {
                 value={adjMinor}
                 onChange={(e) => setAdjMinor(e.target.value)}
                 placeholder="Cents / Points"
-                className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-mono"
+                className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-mono"
               />
             </div>
             <input
@@ -668,11 +851,11 @@ export function AdminDashboard() {
               value={adjReason}
               onChange={(e) => setAdjReason(e.target.value)}
               placeholder="سبب التسوية المحاسبية (إلزامي لسجل التدقيق)"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
             />
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white font-bold text-sm"
+              className="px-6 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white font-bold text-sm"
             >
               تسجيل القيد المتوازن
             </button>
@@ -684,12 +867,12 @@ export function AdminDashboard() {
             {roles.map((r) => (
               <div key={r.id} className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="font-extrabold text-[#0F2854]">{r.nameAr} ({r.nameEn})</div>
+                  <div className="font-semibold text-[#0A3A35]">{r.nameAr} ({r.nameEn})</div>
                   <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-100">{r.code}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {r.permissions.map((p) => (
-                    <span key={p} className="px-2 py-0.5 rounded bg-[#EBF7FC] text-[#1C4D8D] font-mono text-[11px]">
+                    <span key={p} className="px-2 py-0.5 rounded bg-[#E4F3EC] text-[#0F6B5F] font-mono text-[11px]">
                       {p}
                     </span>
                   ))}
@@ -714,7 +897,7 @@ export function AdminDashboard() {
                 {audits.map((a) => (
                   <tr key={a.id}>
                     <td className="p-3 font-mono">{new Date(a.createdAt).toLocaleString()}</td>
-                    <td className="p-3 font-mono font-bold text-[#1C4D8D]">{a.action}</td>
+                    <td className="p-3 font-mono font-bold text-[#0F6B5F]">{a.action}</td>
                     <td className="p-3 font-mono">{a.resourceType}</td>
                     <td className="p-3 font-mono">{a.resourceId}</td>
                   </tr>
@@ -726,7 +909,7 @@ export function AdminDashboard() {
 
         {section === 'settings' && (
           <div className="rounded-2xl bg-white border border-slate-200 p-5">
-            <pre className="text-xs font-mono bg-slate-50 p-4 rounded-xl overflow-x-auto" dir="ltr">
+            <pre className="text-xs font-mono bg-slate-50 p-4 rounded-lg overflow-x-auto" dir="ltr">
               {JSON.stringify(settings, null, 2)}
             </pre>
           </div>

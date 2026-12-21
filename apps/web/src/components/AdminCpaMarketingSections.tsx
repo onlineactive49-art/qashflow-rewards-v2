@@ -195,7 +195,7 @@ export function AdminCpaMarketingSections(props: {
               placeholder="slug (e.g. cpalead)"
               value={netSlug}
               onChange={(e) => setNetSlug(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
             />
             <input
               type="text"
@@ -203,7 +203,7 @@ export function AdminCpaMarketingSections(props: {
               placeholder={lang === 'ar' ? 'اسم الشبكة' : 'Network Name'}
               value={netName}
               onChange={(e) => setNetName(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
             />
             <input
               type="password"
@@ -212,7 +212,7 @@ export function AdminCpaMarketingSections(props: {
               placeholder="API Key (encrypted)"
               value={netApiKey}
               onChange={(e) => setNetApiKey(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
             />
             <input
               type="password"
@@ -222,11 +222,11 @@ export function AdminCpaMarketingSections(props: {
               placeholder="HMAC Postback Secret"
               value={netSecret}
               onChange={(e) => setNetSecret(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0F2854]">
+            <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0A3A35]">
               <input type="checkbox" checked={netVerified} onChange={(e) => setNetVerified(e.target.checked)} />
               <span>
                 {lang === 'ar'
@@ -236,7 +236,7 @@ export function AdminCpaMarketingSections(props: {
             </label>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2854] text-white text-xs font-bold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A3A35] text-white text-xs font-bold"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{lang === 'ar' ? 'إضافة الشبكة' : 'Add CPA Network'}</span>
@@ -258,10 +258,10 @@ export function AdminCpaMarketingSections(props: {
               {networks.map((n) => (
                 <tr key={n.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{n.name}</div>
+                    <div className="font-bold text-[#0A3A35]">{n.name}</div>
                     <div className="font-mono text-[11px] text-slate-500">{n.slug}</div>
                   </td>
-                  <td className="p-3 font-mono text-[#1C4D8D]" dir="ltr">
+                  <td className="p-3 font-mono text-[#0F6B5F]" dir="ltr">
                     {n.postbackEndpoint}
                   </td>
                   <td className="p-3">
@@ -340,7 +340,7 @@ export function AdminCpaMarketingSections(props: {
           <select
             value={offNetId}
             onChange={(e) => setOffNetId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             {networks.map((n) => (
               <option key={n.id} value={n.id}>
@@ -355,7 +355,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="External Offer ID"
             value={offExtId}
             onChange={(e) => setOffExtId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="text"
@@ -363,7 +363,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="عنوان العرض بالعربية"
             value={offTitleAr}
             onChange={(e) => setOffTitleAr(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="text"
@@ -371,7 +371,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="English Title"
             value={offTitleEn}
             onChange={(e) => setOffTitleEn(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="number"
@@ -379,7 +379,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="Gross Payout ¢"
             value={offGross}
             onChange={(e) => setOffGross(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="number"
@@ -387,7 +387,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="User Reward ¢"
             value={offReward}
             onChange={(e) => setOffReward(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="url"
@@ -395,9 +395,9 @@ export function AdminCpaMarketingSections(props: {
             dir="ltr"
             value={offUrl}
             onChange={(e) => setOffUrl(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
-          <button type="submit" className="rounded-xl bg-[#0F2854] text-white text-xs font-bold py-2">
+          <button type="submit" className="rounded-lg bg-[#0A3A35] text-white text-xs font-bold py-2">
             {lang === 'ar' ? 'إضافة العرض' : 'Add Offer'}
           </button>
         </form>
@@ -416,7 +416,7 @@ export function AdminCpaMarketingSections(props: {
               {offers.map((o) => (
                 <tr key={o.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{o.titleAr}</div>
+                    <div className="font-bold text-[#0A3A35]">{o.titleAr}</div>
                     <div className="font-mono text-[11px] text-slate-500">
                       {o.networkName} · #{o.externalOfferId}
                     </div>
@@ -466,7 +466,7 @@ export function AdminCpaMarketingSections(props: {
               onMutated();
               notify(true, `Approved ${r.data.conversionsApproved} due conversion(s)`);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'اعتماد التحويلات المستحقة' : 'Approve Due Conversions'}</span>
@@ -488,7 +488,7 @@ export function AdminCpaMarketingSections(props: {
               {conversions.map((c) => (
                 <tr key={c.id}>
                   <td className="p-3">
-                    <div className="font-bold text-[#0F2854]">{c.offerTitleAr}</div>
+                    <div className="font-bold text-[#0A3A35]">{c.offerTitleAr}</div>
                     <div className="font-mono text-[11px] text-slate-500">
                       {c.networkName} · {c.externalConversionId}
                     </div>
@@ -553,7 +553,7 @@ export function AdminCpaMarketingSections(props: {
   if (section === 'advertising') {
     return (
       <div className="space-y-5">
-        <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 font-bold flex items-center gap-2">
+        <div className="rounded-lg bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 font-bold flex items-center gap-2">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>
             {lang === 'ar'
@@ -596,12 +596,12 @@ export function AdminCpaMarketingSections(props: {
             placeholder={lang === 'ar' ? 'اسم المساحة الإعلانية' : 'Placement Name'}
             value={adName}
             onChange={(e) => setAdName(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <select
             value={adProvider}
             onChange={(e) => setAdProvider(e.target.value as 'admob' | 'adsterra' | 'custom_display' | 'direct_sponsor')}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             <option value="adsterra">Adsterra (Web)</option>
             <option value="admob">AdMob (Android Non-Cash)</option>
@@ -611,7 +611,7 @@ export function AdminCpaMarketingSections(props: {
           <select
             value={adSlot}
             onChange={(e) => setAdSlot(e.target.value as 'home_banner' | 'catalog_inline' | 'footer_native' | 'mobile_banner')}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs"
           >
             <option value="home_banner">Home Banner</option>
             <option value="catalog_inline">Catalog Inline</option>
@@ -624,11 +624,11 @@ export function AdminCpaMarketingSections(props: {
             placeholder="Ad Unit / Zone ID"
             value={adZoneId}
             onChange={(e) => setAdZoneId(e.target.value)}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F2854] text-white text-xs font-bold py-2"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A3A35] text-white text-xs font-bold py-2"
           >
             <Megaphone className="w-3.5 h-3.5" />
             <span>{lang === 'ar' ? 'إضافة وحدة إعلانية' : 'Add Placement'}</span>
@@ -639,7 +639,7 @@ export function AdminCpaMarketingSections(props: {
           {ads.map((a) => (
             <div key={a.id} className="rounded-2xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm text-[#0F2854]">{a.name}</div>
+                <div className="font-bold text-sm text-[#0A3A35]">{a.name}</div>
                 <div className="text-xs text-slate-500 font-mono">
                   {a.provider} · {a.config.slot} · {a.config.unitOrZoneId || 'unassigned'}
                 </div>
@@ -655,7 +655,7 @@ export function AdminCpaMarketingSections(props: {
                   });
                   await load();
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold ${a.isEnabled ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${a.isEnabled ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
               >
                 {a.isEnabled ? 'مفعّل' : 'متوقف'}
               </button>
@@ -694,8 +694,8 @@ export function AdminCpaMarketingSections(props: {
         }}
         className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4"
       >
-        <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-          <BarChart3 className="w-4 h-4 text-[#1C4D8D]" />
+        <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+          <BarChart3 className="w-4 h-4 text-[#0F6B5F]" />
           <span>Meta Pixel · TikTok Pixel · Google Analytics 4</span>
         </h2>
 
@@ -710,7 +710,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="123456789012345"
             value={metaPixelId}
             onChange={(e) => setMetaPixelId(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="password"
@@ -718,7 +718,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="Optional Meta CAPI Server Token (Encrypted at rest, never sent to frontend)"
             value={metaCapiToken}
             onChange={(e) => setMetaCapiToken(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
         </div>
 
@@ -733,7 +733,7 @@ export function AdminCpaMarketingSections(props: {
             placeholder="C123456789ABCDEF"
             value={tiktokPixelId}
             onChange={(e) => setTiktokPixelId(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
         </div>
 
@@ -748,11 +748,11 @@ export function AdminCpaMarketingSections(props: {
             placeholder="G-XXXXXXXXXX"
             value={ga4Id}
             onChange={(e) => setGa4Id(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
         </div>
 
-        <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0F2854] text-white text-xs font-bold">
+        <button type="submit" className="w-full py-2.5 rounded-lg bg-[#0A3A35] text-white text-xs font-bold">
           {lang === 'ar' ? 'حفظ البكسل والتحليلات' : 'Save Pixels & Analytics'}
         </button>
       </form>
@@ -773,7 +773,7 @@ export function AdminCpaMarketingSections(props: {
         }}
         className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4"
       >
-        <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
+        <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           <span>{lang === 'ar' ? 'إدارة SEO والبيانات الوصفية' : 'SEO Metadata Management'}</span>
         </h2>
@@ -783,7 +783,7 @@ export function AdminCpaMarketingSections(props: {
             type="text"
             value={seoTitleAr}
             onChange={(e) => setSeoTitleAr(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
         </div>
         <div>
@@ -792,10 +792,10 @@ export function AdminCpaMarketingSections(props: {
             rows={4}
             value={seoDescAr}
             onChange={(e) => setSeoDescAr(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
         </div>
-        <button type="submit" className="w-full py-2.5 rounded-xl bg-[#1C4D8D] text-white text-xs font-bold">
+        <button type="submit" className="w-full py-2.5 rounded-lg bg-[#0F6B5F] text-white text-xs font-bold">
           {lang === 'ar' ? 'حفظ إعدادات SEO' : 'Save SEO Metadata'}
         </button>
       </form>

@@ -232,6 +232,126 @@ const LABELS = {
   },
 } as const;
 
+
+const COPY = {
+  ar: {
+    heroTitle: 'كل ربح له مسار تراه بعينك',
+    heroBody: 'سوّق منتجات حقيقية أو أنجز مهام مدفوعة، وتابع عمولتك خطوة بخطوة حتى تصل إلى حسابك.',
+    flow: [
+      { title: 'بيع أو مهمة مكتملة', body: 'تُسجَّل عمولتك فور تأكيد الطلب أو المهمة.' },
+      { title: 'رصيد معلّق', body: 'فترة ضمان قصيرة حتى يتم التسليم أو اعتماد التحويل.' },
+      { title: 'رصيد متاح', body: 'يصبح المبلغ لك بالكامل وجاهزاً للسحب.' },
+      { title: 'سحب إلى حسابك', body: 'اختر وسيلة الدفع المتاحة في بلدك.' },
+    ],
+    trust: 'لا عمولات على التسجيل أو الإيداع. الأرباح تأتي من مبيعات وتحويلات مؤكدة فقط.',
+    welcome: 'أهلاً',
+    yourAvailable: 'رصيدك المتاح',
+    withdraw: 'اسحب أرباحك',
+    startTask: 'ابدأ مهمة',
+    flowTitle: 'أين أموالك الآن',
+    pendingHint: 'تصبح متاحة بعد فترة الضمان',
+    reversedHint: 'طلبات مرتجعة أو تحويلات ملغاة',
+    noEarnings: 'لا أرباح بعد. ابدأ بمهمة أو شارك رابط منتج لتظهر أول عمولة هنا.',
+    earningsBy: 'أرباحك حسب المصدر',
+    promote: 'منتجات تربح منها الآن',
+    youEarn: 'عمولتك',
+    price: 'السعر',
+    seeAll: 'عرض الكل',
+    groups: { earn: 'اربح', money: 'أموالي', account: 'حسابي' },
+    copyCode: 'انسخ رمز الدعوة',
+    copied: 'تم نسخ رمز الدعوة',
+    notifications: 'الإشعارات',
+    markAll: 'تحديد الكل كمقروء',
+    noNotifs: 'لا إشعارات جديدة.',
+    loading: 'جارٍ تحميل حسابك…',
+    switchLang: 'تغيير اللغة',
+    detectedIn: 'بلدك',
+    digital: 'رقمي',
+    cod: 'دفع عند الاستلام',
+  },
+  fr: {
+    heroTitle: 'Chaque gain suit un chemin visible',
+    heroBody: 'Vendez de vrais produits ou réalisez des missions payées, et suivez votre commission jusqu’à votre compte.',
+    flow: [
+      { title: 'Vente ou mission validée', body: 'Votre commission est enregistrée dès la confirmation.' },
+      { title: 'Solde en attente', body: 'Courte période de garantie jusqu’à la livraison ou validation.' },
+      { title: 'Solde disponible', body: 'Le montant vous appartient et peut être retiré.' },
+      { title: 'Retrait sur votre compte', body: 'Choisissez un moyen de paiement disponible dans votre pays.' },
+    ],
+    trust: 'Aucune commission sur l’inscription ou les dépôts. Les gains viennent uniquement de ventes et conversions confirmées.',
+    welcome: 'Bonjour',
+    yourAvailable: 'Votre solde disponible',
+    withdraw: 'Retirer mes gains',
+    startTask: 'Commencer une mission',
+    flowTitle: 'Où en est votre argent',
+    pendingHint: 'Disponible après la période de garantie',
+    reversedHint: 'Retours ou conversions annulées',
+    noEarnings: 'Pas encore de gains. Lancez une mission ou partagez un lien produit.',
+    earningsBy: 'Gains par source',
+    promote: 'Produits rentables à promouvoir',
+    youEarn: 'Votre gain',
+    price: 'Prix',
+    seeAll: 'Tout voir',
+    groups: { earn: 'Gagner', money: 'Mon argent', account: 'Mon compte' },
+    copyCode: 'Copier le code parrain',
+    copied: 'Code parrain copié',
+    notifications: 'Notifications',
+    markAll: 'Tout marquer comme lu',
+    noNotifs: 'Aucune nouvelle notification.',
+    loading: 'Chargement de votre compte…',
+    switchLang: 'Changer de langue',
+    detectedIn: 'Votre pays',
+    digital: 'Numérique',
+    cod: 'Paiement à la livraison',
+  },
+  en: {
+    heroTitle: 'Every earning follows a path you can see',
+    heroBody: 'Promote real products or complete paid tasks, and follow each commission until it reaches your account.',
+    flow: [
+      { title: 'Sale or task completed', body: 'Your commission is recorded as soon as it is confirmed.' },
+      { title: 'Pending balance', body: 'A short guarantee period until delivery or approval.' },
+      { title: 'Available balance', body: 'The money is yours and ready to withdraw.' },
+      { title: 'Withdraw to your account', body: 'Pick a payout method available in your country.' },
+    ],
+    trust: 'No commissions on sign-ups or deposits. Earnings come only from confirmed sales and conversions.',
+    welcome: 'Hi',
+    yourAvailable: 'Your available balance',
+    withdraw: 'Withdraw earnings',
+    startTask: 'Start a task',
+    flowTitle: 'Where your money is now',
+    pendingHint: 'Becomes available after the guarantee period',
+    reversedHint: 'Returned orders or cancelled conversions',
+    noEarnings: 'No earnings yet. Start a task or share a product link to see your first commission here.',
+    earningsBy: 'Earnings by source',
+    promote: 'Products you can earn from now',
+    youEarn: 'You earn',
+    price: 'Price',
+    seeAll: 'See all',
+    groups: { earn: 'Earn', money: 'My money', account: 'Account' },
+    copyCode: 'Copy invite code',
+    copied: 'Invite code copied',
+    notifications: 'Notifications',
+    markAll: 'Mark all as read',
+    noNotifs: 'No new notifications.',
+    loading: 'Loading your account…',
+    switchLang: 'Change language',
+    detectedIn: 'Your country',
+    digital: 'Digital',
+    cod: 'Cash on delivery',
+  },
+} as const;
+
+function QfMark({ className = '' }: { className?: string }) {
+  // Brand mark: a Q whose tail is a flow arrow
+  return (
+    <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
+      <rect width="40" height="40" rx="11" fill="#0A3A35" />
+      <circle cx="19" cy="19" r="9.5" fill="none" stroke="#FFB020" strokeWidth="4" />
+      <path d="M24.5 24.5 L31 31" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function UserDashboard() {
   const [lang, setLang] = useState<LanguageCode>('ar');
   const [section, setSection] = useState<UserSection>('home');
@@ -264,6 +384,7 @@ export function UserDashboard() {
   const [savingProfile, setSavingProfile] = useState(false);
 
   const t = LABELS[lang];
+  const cx = COPY[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -419,104 +540,118 @@ export function UserDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-[#0F2854] font-bold">
-        QashFlow Rewards V2...
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-paper text-ink" role="status">
+        <QfMark className="w-12 h-12" />
+        <span className="text-sm text-slate-500">{cx.loading}</span>
       </div>
     );
   }
 
-  // Unauthenticated Fintech Entry Screen
+  const cycleLang = () => setLang(lang === 'ar' ? 'fr' : lang === 'fr' ? 'en' : 'ar');
+  const inputCls =
+    'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 transition-colors hover:border-slate-400';
+
+  // ---------------------------------------------------------------- Sign in / Sign up
   if (!homeData) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
-        <header className="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div className="min-h-screen bg-paper flex flex-col">
+        <header className="px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#0F2854] text-white flex items-center justify-center font-extrabold">
-              Q
-            </div>
-            <div>
-              <div className="font-extrabold text-[#0F2854] text-base">{t.brand}</div>
-              <div className="text-[11px] text-slate-500">{t.tagline}</div>
-            </div>
+            <QfMark className="w-9 h-9" />
+            <span className="font-semibold text-ink text-lg tracking-tight" dir="ltr">
+              QashFlow
+            </span>
           </div>
           <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor="qf-country">
+              {cx.detectedIn}
+            </label>
             <select
+              id="qf-country"
               value={detectedCountry}
               onChange={(e) => setDetectedCountry(e.target.value)}
-              className="rounded-xl border border-[#BDE8F5] bg-[#EBF7FC] text-[#1C4D8D] text-xs font-bold px-3 py-2"
+              className="rounded-lg border border-slate-300 bg-white text-ink text-xs font-medium px-2.5 py-2"
             >
-              {countries.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {lang === 'ar' ? c.nameAr : lang === 'fr' ? c.nameFr : c.nameEn} ({c.defaultCurrencyCode})
+              {countries.map((co) => (
+                <option key={co.code} value={co.code}>
+                  {lang === 'ar' ? co.nameAr : lang === 'fr' ? co.nameFr : co.nameEn}
                 </option>
               ))}
             </select>
             <button
               type="button"
-              onClick={() => setLang(lang === 'ar' ? 'fr' : lang === 'fr' ? 'en' : 'ar')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C4D8D] text-white px-3 py-2 text-xs font-bold"
+              onClick={cycleLang}
+              aria-label={cx.switchLang}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white text-ink px-2.5 py-2 text-xs font-medium hover:border-teal"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>{lang.toUpperCase()}</span>
+              <span>{lang === 'ar' ? 'العربية' : lang === 'fr' ? 'Français' : 'English'}</span>
             </button>
-            <Link
-              href="/admin"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-[#0F2854] hover:bg-slate-50"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1C4D8D]" />
-              <span>/admin</span>
-            </Link>
           </div>
         </header>
 
-        <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-          <div className="w-full max-w-4xl grid md:grid-cols-12 gap-6 items-stretch">
-            <div className="md:col-span-5 rounded-3xl bg-[#0F2854] text-white p-7 flex flex-col justify-between shadow-xl">
-              <div className="space-y-4">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[#BDE8F5] text-xs font-bold">
-                  QashFlow V2.0 · Full Commerce & Fintech Suite
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-extrabold leading-snug">{t.tagline}</h1>
-                <p className="text-sm text-[#BDE8F5]/90 leading-relaxed">{t.complianceBanner}</p>
-              </div>
-              <div className="mt-8 pt-5 border-t border-white/15 grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-white/10 p-3">
-                  <div className="text-[#BDE8F5]">Double-Entry</div>
-                  <div className="font-extrabold mt-0.5">PostgreSQL Ledger</div>
-                </div>
-                <div className="rounded-xl bg-white/10 p-3">
-                  <div className="text-[#BDE8F5]">Multi-Country</div>
-                  <div className="font-extrabold mt-0.5">16+ MENA & Global</div>
-                </div>
-              </div>
-            </div>
+        <main className="flex-1 px-4 sm:px-8 pb-10 pt-4 lg:pt-10">
+          <div className="mx-auto w-full max-w-6xl grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 lg:gap-14 items-start">
+            {/* The flow: how money moves on QashFlow */}
+            <section className="order-2 lg:order-1 lg:pt-6">
+              <h1 className="text-[2rem] sm:text-5xl font-bold text-ink leading-[1.15] max-w-xl">{cx.heroTitle}</h1>
+              <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed">{cx.heroBody}</p>
 
-            <div className="md:col-span-7 rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 shadow-sm">
-              <div className="flex gap-2 p-1 rounded-2xl bg-slate-100 mb-6">
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('register')}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${
-                    authMode === 'register' ? 'bg-[#0F2854] text-white' : 'text-slate-600'
-                  }`}
-                >
-                  {t.register}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('login')}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-colors ${
-                    authMode === 'login' ? 'bg-[#0F2854] text-white' : 'text-slate-600'
-                  }`}
-                >
-                  {t.login}
-                </button>
+              <ol className="mt-10 relative max-w-md">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3 bottom-3 start-[15px] w-[2px] bg-gradient-to-b from-ink via-saffron to-mint-bright"
+                />
+                {cx.flow.map((step, i) => (
+                  <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0">
+                    <span
+                      className={`relative z-10 mt-0.5 w-8 h-8 shrink-0 rounded-full grid place-items-center text-sm font-bold tabular-nums ring-4 ring-paper ${
+                        i === 0
+                          ? 'bg-ink text-white'
+                          : i === 1
+                            ? 'bg-saffron text-ink'
+                            : i === 2
+                              ? 'bg-mint-bright text-white'
+                              : 'bg-white text-ink border-2 border-ink'
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <div className="font-semibold text-ink">{step.title}</div>
+                      <div className="text-sm text-slate-500 mt-0.5">{step.body}</div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mt-10 max-w-md text-sm text-slate-500 border-s-2 border-saffron ps-3">{cx.trust}</p>
+            </section>
+
+            {/* Auth card */}
+            <section className="order-1 lg:order-2 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-[0_1px_0_rgba(10,58,53,0.04),0_12px_32px_-12px_rgba(10,58,53,0.18)]">
+              <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 mb-7">
+                {(['register', 'login'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    role="tab"
+                    aria-selected={authMode === mode}
+                    type="button"
+                    onClick={() => setAuthMode(mode)}
+                    className={`py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                      authMode === mode ? 'bg-white text-ink shadow-sm' : 'text-slate-500 hover:text-ink'
+                    }`}
+                  >
+                    {mode === 'register' ? t.register : t.login}
+                  </button>
+                ))}
               </div>
 
               {toast && (
                 <div
-                  className={`mb-4 rounded-xl px-4 py-3 text-xs font-bold ${
-                    toast.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
+                  role="alert"
+                  className={`mb-5 rounded-lg px-4 py-3 text-sm ${
+                    toast.ok ? 'bg-mint text-ink' : 'bg-coral-soft text-coral'
                   }`}
                 >
                   {toast.msg}
@@ -526,61 +661,51 @@ export function UserDashboard() {
               <form onSubmit={handleAuthSubmit} className="space-y-4">
                 {authMode === 'register' && (
                   <div>
-                    <label className="block text-xs font-bold mb-1">{t.fullName}</label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#1C4D8D]"
-                    />
+                    <label htmlFor="qf-name" className="block text-sm font-medium text-ink mb-1.5">
+                      {t.fullName}
+                    </label>
+                    <input id="qf-name" type="text" required autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputCls} />
                   </div>
                 )}
                 <div>
-                  <label className="block text-xs font-bold mb-1">{t.email}</label>
-                  <input
-                    type="email"
-                    required
-                    dir="ltr"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#1C4D8D]"
-                  />
+                  <label htmlFor="qf-email" className="block text-sm font-medium text-ink mb-1.5">
+                    {t.email}
+                  </label>
+                  <input id="qf-email" type="email" required dir="ltr" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">{t.password}</label>
+                  <label htmlFor="qf-pass" className="block text-sm font-medium text-ink mb-1.5">
+                    {t.password}
+                  </label>
                   <input
+                    id="qf-pass"
                     type="password"
                     required
                     minLength={8}
                     dir="ltr"
+                    autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-[#1C4D8D]"
+                    className={inputCls}
                   />
                 </div>
                 {authMode === 'register' && (
                   <div>
-                    <label className="block text-xs font-bold mb-1">{t.refCodeOpt}</label>
-                    <input
-                      type="text"
-                      dir="ltr"
-                      value={refCode}
-                      onChange={(e) => setRefCode(e.target.value)}
-                      placeholder="QF..."
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono uppercase outline-none focus:border-[#1C4D8D]"
-                    />
+                    <label htmlFor="qf-ref" className="block text-sm font-medium text-ink mb-1.5">
+                      {t.refCodeOpt}
+                    </label>
+                    <input id="qf-ref" type="text" dir="ltr" value={refCode} onChange={(e) => setRefCode(e.target.value.toUpperCase())} placeholder="QF…" className={`${inputCls} font-mono tracking-wider`} />
                   </div>
                 )}
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="w-full py-3 rounded-xl bg-[#1C4D8D] hover:bg-[#163E73] text-white font-bold text-sm transition-colors disabled:opacity-50"
+                  className="w-full mt-2 py-3.5 rounded-lg bg-ink hover:bg-ink-soft text-white font-semibold text-base transition-colors disabled:opacity-60"
                 >
-                  {authBusy ? '...' : authMode === 'register' ? t.register : t.login}
+                  {authBusy ? '…' : authMode === 'register' ? t.register : t.login}
                 </button>
               </form>
-            </div>
+            </section>
           </div>
         </main>
       </div>
@@ -589,86 +714,120 @@ export function UserDashboard() {
 
   const curr = homeData.profile.currency;
   const fmtMinor = (minor: number) => convertUsdMinorToDisplay(minor, curr, lang).formatted;
+  const w = homeData.wallet;
+  const flowTotal = Math.max(1, w.availableMinor + w.pendingMinor + w.reversedMinor);
+  const pct = (v: number) => `${Math.max(0, (v / flowTotal) * 100)}%`;
+  const hasMoney = w.availableMinor + w.pendingMinor + w.reversedMinor > 0;
+  const firstName = homeData.profile.fullName.split(' ')[0];
+  const barOrigin = lang === 'ar' ? 'right' : 'left';
+
+  const navGroups: Array<{ label: string | null; keys: UserSection[] }> = [
+    { label: null, keys: ['home'] },
+    { label: cx.groups.earn, keys: ['earn', 'products', 'digital', 'services', 'affiliate', 'team'] },
+    { label: cx.groups.money, keys: ['wallet', 'transactions', 'withdrawals'] },
+    { label: cx.groups.account, keys: ['profile', 'support'] },
+  ];
+  const navByKey = new Map(navItems.map((n) => [n.key, n]));
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
-      {/* Desktop Fintech Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 bg-[#0F2854] text-white flex-col justify-between p-4 sticky top-0 h-screen overflow-y-auto">
-        <div>
-          <div className="px-3 py-3 mb-4 border-b border-white/10">
-            <div className="font-extrabold text-lg">{t.brand}</div>
-            <div className="text-[11px] text-[#BDE8F5]/80 mt-0.5">
-              {homeData.profile.countryCode} · {homeData.profile.preferredCurrencyCode}
-            </div>
+    <div className="min-h-screen bg-paper flex">
+      {/* Sidebar */}
+      <aside className="on-ink hidden lg:flex w-64 shrink-0 bg-ink text-white flex-col justify-between sticky top-0 h-screen overflow-y-auto">
+        <div className="p-4">
+          <div className="flex items-center gap-2.5 px-2 pt-1 pb-6">
+            <QfMark className="w-9 h-9 [&>rect]:fill-white/10" />
+            <span className="font-semibold text-lg tracking-tight" dir="ltr">
+              QashFlow
+            </span>
           </div>
-          <nav className="space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = section === item.key;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setSection(item.key)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${
-                    active ? 'bg-[#1C4D8D] text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </span>
-                  {item.phase > 5 && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-[#BDE8F5]">
-                      P{item.phase}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+          <nav className="space-y-5" aria-label="Main">
+            {navGroups.map((g) => (
+              <div key={g.label || 'root'}>
+                {g.label && <div className="px-3 pb-1.5 text-xs text-mint-line/60">{g.label}</div>}
+                <div className="space-y-0.5">
+                  {g.keys.map((k) => {
+                    const item = navByKey.get(k);
+                    if (!item) return null;
+                    const Icon = item.icon;
+                    const active = section === item.key;
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onClick={() => setSection(item.key)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`relative w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+                          active ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                        }`}
+                      >
+                        {active && <span aria-hidden="true" className="absolute inset-y-1.5 start-0 w-[3px] rounded-full bg-saffron" />}
+                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-saffron' : ''}`} />
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="mt-4 w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>{t.logout}</span>
-        </button>
+        <div className="p-4 border-t border-white/10">
+          <div className="px-2 pb-3 text-xs text-white/60 truncate" dir="ltr">
+            {homeData.profile.email}
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>{t.logout}</span>
+          </button>
+        </div>
       </aside>
 
-      {/* Main Content */}
+      {/* Main */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div>
-            <div className="font-extrabold text-sm sm:text-base text-[#0F2854]">
-              {homeData.profile.fullName}
-            </div>
-            <div className="text-[11px] text-slate-500 font-mono" dir="ltr">
-              {homeData.profile.email} · {homeData.profile.referralCode}
+        <header className="sticky top-0 z-20 bg-paper/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <QfMark className="w-8 h-8 lg:hidden shrink-0" />
+            <div className="font-semibold text-ink truncate">
+              {cx.welcome}، {firstName}
             </div>
           </div>
           <div className="flex items-center gap-2 relative">
             <button
               type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(homeData.profile.referralCode);
+                notify(true, cx.copied);
+              }}
+              title={cx.copyCode}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-teal/40 bg-white text-xs text-teal hover:border-teal"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              <span className="font-mono font-semibold" dir="ltr">
+                {homeData.profile.referralCode}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={() => setShowNotifs((v) => !v)}
-              className="relative p-2 rounded-xl border border-slate-200 text-[#0F2854] hover:bg-slate-50"
-              aria-label="Notifications"
+              className="relative p-2 rounded-lg border border-slate-300 bg-white text-ink hover:border-teal"
+              aria-label={cx.notifications}
+              aria-expanded={showNotifs}
             >
               <Bell className="w-4 h-4" />
               {unreadNotifs > 0 && (
-                <span className="absolute -top-1 -end-1 px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">
+                <span className="absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-saffron text-ink text-[10px] font-bold tabular-nums">
                   {unreadNotifs}
                 </span>
               )}
             </button>
             {showNotifs && (
-              <div className="absolute top-12 end-0 w-80 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 z-50 space-y-3">
+              <div className="absolute top-12 end-0 w-80 max-w-[calc(100vw-2rem)] rounded-lg bg-white border border-slate-200 shadow-[0_16px_40px_-12px_rgba(10,58,53,0.25)] p-4 z-50 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-xs text-[#0F2854]">
-                    {lang === 'ar' ? 'الإشعارات' : 'Notifications'}
-                  </span>
+                  <span className="font-semibold text-sm text-ink">{cx.notifications}</span>
                   {unreadNotifs > 0 && (
                     <button
                       type="button"
@@ -677,22 +836,23 @@ export function UserDashboard() {
                         setUnreadNotifs(0);
                         setNotifications((list) => list.map((n) => ({ ...n, readAt: n.readAt || new Date().toISOString() })));
                       }}
-                      className="text-[11px] font-bold text-[#1C4D8D] hover:underline"
+                      className="text-xs font-medium text-teal hover:underline"
                     >
-                      {lang === 'ar' ? 'قراءة الكل' : 'Mark all read'}
+                      {cx.markAll}
                     </button>
                   )}
                 </div>
                 {notifications.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-3 text-center">
-                    {lang === 'ar' ? 'لا توجد إشعارات حالياً.' : 'No notifications yet.'}
-                  </p>
+                  <p className="text-sm text-slate-500 py-3 text-center">{cx.noNotifs}</p>
                 ) : (
-                  <div className="max-h-64 overflow-y-auto divide-y divide-slate-100">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
                     {notifications.map((n) => (
-                      <div key={n.id} className={`py-2 text-xs ${n.readAt ? 'opacity-65' : ''}`}>
-                        <div className="font-bold text-[#0F2854]">{n.title}</div>
-                        <div className="text-slate-600 mt-0.5">{n.body}</div>
+                      <div key={n.id} className="py-2.5 text-sm flex gap-2.5">
+                        <span aria-hidden="true" className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${n.readAt ? 'bg-transparent' : 'bg-saffron'}`} />
+                        <div className={n.readAt ? 'text-slate-500' : ''}>
+                          <div className="font-medium text-ink">{n.title}</div>
+                          <div className="text-slate-600 text-xs mt-0.5 leading-relaxed">{n.body}</div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -701,54 +861,46 @@ export function UserDashboard() {
             )}
             <button
               type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(homeData.profile.referralCode);
-                notify(true, homeData.profile.referralCode);
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EBF7FC] border border-[#BDE8F5] text-xs font-bold text-[#1C4D8D]"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              <span className="font-mono">{homeData.profile.referralCode}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'ar' ? 'fr' : lang === 'fr' ? 'en' : 'ar')}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1C4D8D] text-white text-xs font-bold"
+              onClick={cycleLang}
+              aria-label={cx.switchLang}
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-ink text-xs font-medium hover:border-teal"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>{lang.toUpperCase()}</span>
+              <span dir="ltr">{lang.toUpperCase()}</span>
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600"
+              aria-label={t.logout}
+              className="lg:hidden p-2 rounded-lg border border-slate-300 bg-white text-slate-600"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        {/* Mobile Scrollable Nav */}
-        <div className="lg:hidden bg-white border-b border-slate-200 px-3 py-2 flex gap-1.5 overflow-x-auto">
+        {/* Mobile nav */}
+        <nav className="lg:hidden bg-paper border-b border-slate-200 px-3 py-2 flex gap-1.5 overflow-x-auto" aria-label="Main">
           {navItems.map((item) => (
             <button
               key={item.key}
               type="button"
               onClick={() => setSection(item.key)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${
-                section === item.key ? 'bg-[#0F2854] text-white' : 'bg-slate-100 text-slate-600'
+              aria-current={section === item.key ? 'page' : undefined}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${
+                section === item.key ? 'bg-ink text-white' : 'bg-white border border-slate-200 text-slate-600'
               }`}
             >
               {item.label}
             </button>
           ))}
-        </div>
+        </nav>
 
         {toast && (
-          <div className="px-4 sm:px-6 pt-4">
+          <div className="px-4 sm:px-6 pt-4" role="status">
             <div
-              className={`rounded-xl px-4 py-3 text-xs font-bold ${
-                toast.ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'
+              className={`max-w-6xl mx-auto rounded-lg px-4 py-3 text-sm border ${
+                toast.ok ? 'bg-mint text-ink border-mint-line' : 'bg-coral-soft text-coral border-coral/30'
               }`}
             >
               {toast.msg}
@@ -759,135 +911,173 @@ export function UserDashboard() {
         <main className="p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
           {section === 'home' && (
             <>
-              {/* 4 Ledger Balance Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="rounded-2xl bg-[#0F2854] text-white p-5">
-                  <div className="text-xs text-[#BDE8F5]">{t.available}</div>
-                  <div className="text-2xl font-extrabold mt-2 tabular-nums">
-                    {homeData.wallet.availableDisplayFormatted}
+              {/* Wallet flow hero: the one bold element */}
+              <section className="on-ink relative overflow-hidden rounded-2xl bg-ink text-white">
+                <div className="relative p-6 sm:p-8">
+                  <div className="flex flex-wrap items-end justify-between gap-6">
+                    <div>
+                      <div className="text-sm text-mint-line/80">{cx.yourAvailable}</div>
+                      <div className="type-expanded text-4xl sm:text-6xl font-semibold mt-2 leading-none">{w.availableDisplayFormatted}</div>
+                      <div className="text-xs text-white/50 mt-3 tabular-nums" dir="ltr">
+                        ≈ ${(w.availableMinor / 100).toFixed(2)} USD
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSection('withdrawals')}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-saffron text-ink font-semibold text-sm hover:bg-saffron-soft transition-colors"
+                      >
+                        <Banknote className="w-4 h-4" />
+                        {cx.withdraw}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSection('earn')}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/25 text-white font-medium text-sm hover:bg-white/10 transition-colors"
+                      >
+                        <Compass className="w-4 h-4" />
+                        {cx.startTask}
+                      </button>
+                    </div>
                   </div>
-                  <div className="text-[11px] text-[#BDE8F5]/80 mt-1 font-mono" dir="ltr">
-                    ${(homeData.wallet.availableMinor / 100).toFixed(2)} USD
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                  <div className="text-xs text-amber-700 font-bold">{t.pending}</div>
-                  <div className="text-2xl font-extrabold text-[#0F2854] mt-2 tabular-nums">
-                    {homeData.wallet.pendingDisplayFormatted}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1 font-mono" dir="ltr">
-                    ${(homeData.wallet.pendingMinor / 100).toFixed(2)} USD
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                  <div className="text-xs text-red-600 font-bold">{t.reversed}</div>
-                  <div className="text-2xl font-extrabold text-[#0F2854] mt-2 tabular-nums">
-                    {homeData.wallet.reversedDisplayFormatted}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1 font-mono" dir="ltr">
-                    ${(homeData.wallet.reversedMinor / 100).toFixed(2)} USD
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-[#EBF7FC] border border-[#BDE8F5] p-5">
-                  <div className="text-xs text-[#1C4D8D] font-bold">{t.points}</div>
-                  <div className="text-2xl font-extrabold text-[#0F2854] mt-2 tabular-nums">
-                    {homeData.wallet.pointsBalance.toLocaleString()}
-                  </div>
-                  <div className="text-[11px] text-[#1C4D8D] mt-1">
-                    {homeData.profile.countryCode} · {homeData.profile.preferredCurrencyCode}
-                  </div>
-                </div>
-              </div>
 
-              {/* Channel Breakdown KPIs */}
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-                {[
-                  { label: t.productEarnings, val: fmtMinor(homeData.kpis.productEarningsMinor) },
-                  { label: t.serviceEarnings, val: fmtMinor(homeData.kpis.serviceEarningsMinor) },
-                  { label: t.cpaEarnings, val: fmtMinor(homeData.kpis.cpaEarningsMinor) },
-                  { label: t.orders, val: String(homeData.kpis.ordersCount) },
-                  { label: t.referrals, val: String(homeData.kpis.referralsCount) },
-                ].map((k) => (
-                  <div key={k.label} className="rounded-2xl bg-white border border-slate-200 p-4">
-                    <div className="text-[11px] text-slate-500 font-semibold">{k.label}</div>
-                    <div className="text-lg font-extrabold text-[#0F2854] mt-1 tabular-nums">{k.val}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Recommended Products to Promote */}
-              {homeData.recommendedProducts && homeData.recommendedProducts.length > 0 && (
-                <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-extrabold text-base text-[#0F2854]">
-                      {lang === 'ar' ? 'المنتجات المقترحة للتسويق' : 'Recommended Products to Promote'}
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => setSection('products')}
-                      className="text-xs font-bold text-[#1C4D8D] hover:underline"
+                  <div className="mt-8">
+                    <div className="text-sm font-medium text-white/80 mb-3">{cx.flowTitle}</div>
+                    <div
+                      className="flex h-3 w-full overflow-hidden rounded-full bg-white/10 gap-[2px]"
+                      role="img"
+                      aria-label={`${t.pending}: ${w.pendingDisplayFormatted}, ${t.available}: ${w.availableDisplayFormatted}, ${t.reversed}: ${w.reversedDisplayFormatted}`}
                     >
-                      {t.nav.products}
+                      {hasMoney && (
+                        <>
+                          <span className="h-full bg-saffron animate-flow-in" style={{ width: pct(w.pendingMinor), transformOrigin: barOrigin }} />
+                          <span className="h-full bg-mint-bright animate-flow-in" style={{ width: pct(w.availableMinor), animationDelay: '120ms', transformOrigin: barOrigin }} />
+                          <span className="h-full bg-coral animate-flow-in" style={{ width: pct(w.reversedMinor), animationDelay: '240ms', transformOrigin: barOrigin }} />
+                        </>
+                      )}
+                    </div>
+                    <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                      {[
+                        { dot: 'bg-saffron', label: t.pending, val: w.pendingDisplayFormatted, hint: cx.pendingHint },
+                        { dot: 'bg-mint-bright', label: t.available, val: w.availableDisplayFormatted, hint: null },
+                        { dot: 'bg-coral', label: t.reversed, val: w.reversedDisplayFormatted, hint: cx.reversedHint },
+                      ].map((seg) => (
+                        <div key={seg.label}>
+                          <dt className="flex items-center gap-2 text-xs text-white/70">
+                            <span aria-hidden="true" className={`w-2 h-2 rounded-full ${seg.dot}`} />
+                            {seg.label}
+                          </dt>
+                          <dd className="mt-1 text-lg font-semibold tabular-nums">{seg.val}</dd>
+                          {seg.hint && <dd className="text-xs text-white/45 mt-0.5">{seg.hint}</dd>}
+                        </div>
+                      ))}
+                    </dl>
+                    {!hasMoney && <p className="mt-5 text-sm text-white/70 max-w-xl">{cx.noEarnings}</p>}
+                  </div>
+                </div>
+              </section>
+
+              {/* Earnings by source + counters, one strip */}
+              <section className="rounded-2xl bg-white border border-slate-200">
+                <h2 className="px-5 pt-4 text-sm font-semibold text-ink">{cx.earningsBy}</h2>
+                <div className="grid grid-cols-2 md:grid-cols-6 pb-1">
+                  {[
+                    { label: t.productEarnings, val: fmtMinor(homeData.kpis.productEarningsMinor) },
+                    { label: t.serviceEarnings, val: fmtMinor(homeData.kpis.serviceEarningsMinor) },
+                    { label: t.cpaEarnings, val: fmtMinor(homeData.kpis.cpaEarningsMinor) },
+                    { label: t.orders, val: homeData.kpis.ordersCount.toLocaleString() },
+                    { label: t.referrals, val: homeData.kpis.referralsCount.toLocaleString() },
+                    { label: t.points, val: homeData.wallet.pointsBalance.toLocaleString() },
+                  ].map((k) => (
+                    <div key={k.label} className="px-5 py-4 md:[&:not(:first-child)]:border-s border-slate-200">
+                      <div className="text-xs text-slate-500">{k.label}</div>
+                      <div className="text-lg font-semibold text-ink mt-1 tabular-nums">{k.val}</div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                {/* Products to promote */}
+                {homeData.recommendedProducts && homeData.recommendedProducts.length > 0 && (
+                  <section className="min-w-0 lg:col-span-3 rounded-2xl bg-white border border-slate-200 p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <h2 className="font-semibold text-base text-ink">{cx.promote}</h2>
+                      <button type="button" onClick={() => setSection('products')} className="text-sm font-medium text-teal hover:underline">
+                        {cx.seeAll}
+                      </button>
+                    </div>
+                    <ul className="divide-y divide-slate-100">
+                      {homeData.recommendedProducts.map((p) => (
+                        <li key={p.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSection(p.productType === 'digital' ? 'digital' : 'products')}
+                            className="w-full text-start flex items-center gap-4 py-3 group"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`w-10 h-10 shrink-0 rounded-lg grid place-items-center ${
+                                p.productType === 'digital' ? 'bg-mint text-teal' : 'bg-saffron-soft text-saffron-deep'
+                              }`}
+                            >
+                              {p.productType === 'digital' ? <Package className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block font-medium text-sm text-ink truncate group-hover:text-teal">
+                                {lang === 'ar' ? p.titleAr : lang === 'fr' ? p.titleFr : p.titleEn}
+                              </span>
+                              <span className="block text-xs text-slate-500 mt-0.5">
+                                {p.productType === 'digital' ? cx.digital : cx.cod} · {cx.price} {fmtMinor(p.sellingPriceMinor)}
+                              </span>
+                            </span>
+                            <span className="text-end shrink-0">
+                              <span className="block text-[11px] text-slate-500">{cx.youEarn}</span>
+                              <span className="block font-semibold text-sm text-teal tabular-nums">+{fmtMinor(p.sellerCommissionMinor)}</span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {/* Recent transactions */}
+                <section
+                  className={`${homeData.recommendedProducts && homeData.recommendedProducts.length > 0 ? 'lg:col-span-2' : 'lg:col-span-5'} min-w-0 rounded-2xl bg-white border border-slate-200 p-5`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <h2 className="font-semibold text-base text-ink">{t.recentTx}</h2>
+                    <button type="button" onClick={() => setSection('transactions')} className="text-sm font-medium text-teal hover:underline">
+                      {cx.seeAll}
                     </button>
                   </div>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    {homeData.recommendedProducts.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setSection(p.productType === 'digital' ? 'digital' : 'products')}
-                        className="text-start rounded-xl border border-slate-200 p-3.5 hover:border-[#1C4D8D] transition-colors space-y-1.5"
-                      >
-                        <div className="text-[10px] font-bold text-[#1C4D8D] uppercase">
-                          {p.productType === 'digital' ? 'Digital' : 'COD Physical'}
-                        </div>
-                        <div className="font-extrabold text-xs text-[#0F2854] line-clamp-2">
-                          {lang === 'ar' ? p.titleAr : lang === 'fr' ? p.titleFr : p.titleEn}
-                        </div>
-                        <div className="flex items-center justify-between pt-1 text-[11px] tabular-nums">
-                          <span className="text-slate-500">{fmtMinor(p.sellingPriceMinor)}</span>
-                          <span className="font-extrabold text-emerald-700">+{fmtMinor(p.sellerCommissionMinor)}</span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Recent Transactions */}
-              <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1C4D8D]" />
-                    <span>{t.recentTx}</span>
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setSection('transactions')}
-                    className="text-xs font-bold text-[#1C4D8D] hover:underline"
-                  >
-                    {t.nav.transactions}
-                  </button>
-                </div>
-                {homeData.recentTransactions.length === 0 ? (
-                  <p className="text-sm text-slate-500 py-6 text-center">{t.noTx}</p>
-                ) : (
-                  <div className="divide-y divide-slate-100">
-                    {homeData.recentTransactions.map((tx) => (
-                      <div key={tx.id} className="py-3 flex items-center justify-between gap-3 text-sm">
-                        <div>
-                          <div className="font-bold text-[#0F2854]">{tx.description}</div>
-                          <div className="text-xs text-slate-500">
-                            {tx.txType} · {new Date(tx.createdAt).toLocaleString()}
+                  {homeData.recentTransactions.length === 0 ? (
+                    <div className="py-8 text-center">
+                      <FileText className="w-6 h-6 text-slate-300 mx-auto" />
+                      <p className="text-sm text-slate-500 mt-2">{t.noTx}</p>
+                    </div>
+                  ) : (
+                    <ul className="divide-y divide-slate-100">
+                      {homeData.recentTransactions.map((tx) => (
+                        <li key={tx.id} className="py-3 flex items-center justify-between gap-3 text-sm">
+                          <div className="min-w-0">
+                            <div className="font-medium text-ink truncate">{tx.description}</div>
+                            <div className="text-xs text-slate-500">{new Date(tx.createdAt).toLocaleDateString()}</div>
                           </div>
-                        </div>
-                        <div className="text-end tabular-nums font-extrabold text-[#1C4D8D]">
-                          {fmtMinor(tx.amountMinor)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                          <div
+                            className={`text-end tabular-nums font-semibold shrink-0 ${
+                              tx.status === 'reversed' ? 'text-coral' : tx.status === 'pending' ? 'text-saffron-deep' : 'text-teal'
+                            }`}
+                          >
+                            {fmtMinor(tx.amountMinor)}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               </div>
             </>
           )}
@@ -908,30 +1098,31 @@ export function UserDashboard() {
           )}
 
           {section === 'wallet' && (
-            <div className="space-y-4">
-              <h1 className="text-2xl font-extrabold text-[#0F2854]">{t.nav.wallet}</h1>
+            <div className="space-y-5">
+              <h1 className="text-2xl font-semibold text-ink">{t.nav.wallet}</h1>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                  { title: t.available, val: homeData.wallet.availableDisplayFormatted, tone: 'bg-[#0F2854] text-white' },
-                  { title: t.pending, val: homeData.wallet.pendingDisplayFormatted, tone: 'bg-amber-50 border border-amber-200 text-amber-900' },
-                  { title: t.reversed, val: homeData.wallet.reversedDisplayFormatted, tone: 'bg-red-50 border border-red-200 text-red-900' },
-                  { title: t.points, val: homeData.wallet.pointsBalance.toLocaleString(), tone: 'bg-[#EBF7FC] border border-[#BDE8F5] text-[#0F2854]' },
-                ].map((card) => (
+                  { title: t.available, val: homeData.wallet.availableDisplayFormatted, tone: 'on-ink bg-ink text-white', dot: 'bg-mint-bright' },
+                  { title: t.pending, val: homeData.wallet.pendingDisplayFormatted, tone: 'bg-white border border-slate-200 text-ink', dot: 'bg-saffron' },
+                  { title: t.reversed, val: homeData.wallet.reversedDisplayFormatted, tone: 'bg-white border border-slate-200 text-ink', dot: 'bg-coral' },
+                  { title: t.points, val: homeData.wallet.pointsBalance.toLocaleString(), tone: 'bg-mint border border-mint-line text-ink', dot: 'bg-teal' },
+                ].map((card, i) => (
                   <div key={card.title} className={`rounded-2xl p-5 ${card.tone}`}>
-                    <div className="text-xs font-bold opacity-80">{card.title}</div>
-                    <div className="text-2xl font-extrabold mt-2 tabular-nums">{card.val}</div>
+                    <div className="flex items-center gap-2 text-sm opacity-80">
+                      <span aria-hidden="true" className={`w-2 h-2 rounded-full ${card.dot}`} />
+                      {card.title}
+                    </div>
+                    <div className={`${i === 0 ? 'type-expanded text-3xl' : 'text-2xl'} font-semibold mt-3 tabular-nums`}>{card.val}</div>
                   </div>
                 ))}
               </div>
-              <div className="rounded-2xl bg-white border border-slate-200 p-5 text-xs text-slate-600 leading-relaxed">
-                {t.complianceBanner}
-              </div>
+              <p className="text-sm text-slate-600 border-s-2 border-saffron ps-3 max-w-2xl">{cx.trust}</p>
             </div>
           )}
 
           {section === 'transactions' && (
             <div className="rounded-2xl bg-white border border-slate-200 p-5">
-              <h1 className="text-xl font-extrabold text-[#0F2854] mb-4">{t.nav.transactions}</h1>
+              <h1 className="text-xl font-semibold text-[#0A3A35] mb-4">{t.nav.transactions}</h1>
               {allTx.length === 0 ? (
                 <p className="text-sm text-slate-500 py-8 text-center">{t.noTx}</p>
               ) : (
@@ -948,14 +1139,14 @@ export function UserDashboard() {
                     <tbody className="divide-y divide-slate-100">
                       {allTx.map((tx) => (
                         <tr key={tx.id}>
-                          <td className="py-3 font-semibold text-[#0F2854]">{tx.description}</td>
+                          <td className="py-3 font-semibold text-[#0A3A35]">{tx.description}</td>
                           <td className="py-3 font-mono text-xs text-slate-500">{tx.txType}</td>
                           <td className="py-3">
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EBF7FC] text-[#1C4D8D]">
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E4F3EC] text-[#0F6B5F]">
                               {tx.status}
                             </span>
                           </td>
-                          <td className="py-3 text-end font-extrabold tabular-nums">
+                          <td className="py-3 text-end font-semibold tabular-nums">
                             {fmtMinor(tx.amountMinor)}
                           </td>
                         </tr>
@@ -969,7 +1160,7 @@ export function UserDashboard() {
 
           {section === 'profile' && (
             <form onSubmit={handleSaveProfile} className="rounded-2xl bg-white border border-slate-200 p-6 max-w-2xl space-y-4">
-              <h1 className="text-xl font-extrabold text-[#0F2854]">{t.nav.profile}</h1>
+              <h1 className="text-xl font-semibold text-[#0A3A35]">{t.nav.profile}</h1>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold mb-1">{t.fullName}</label>
@@ -977,7 +1168,7 @@ export function UserDashboard() {
                     type="text"
                     value={profName}
                     onChange={(e) => setProfName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
@@ -985,7 +1176,7 @@ export function UserDashboard() {
                   <select
                     value={lang}
                     onChange={(e) => setLang(e.target.value as LanguageCode)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   >
                     <option value="ar">العربية (RTL)</option>
                     <option value="fr">Français (LTR)</option>
@@ -1002,7 +1193,7 @@ export function UserDashboard() {
                       const found = countries.find((c) => c.code === nextCode);
                       if (found) setProfCurrency(found.defaultCurrencyCode);
                     }}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   >
                     {countries.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -1016,7 +1207,7 @@ export function UserDashboard() {
                   <select
                     value={profCurrency}
                     onChange={(e) => setProfCurrency(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   >
                     {currencies.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -1031,7 +1222,7 @@ export function UserDashboard() {
                     type="text"
                     value={profCity}
                     onChange={(e) => setProfCity(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
@@ -1042,14 +1233,14 @@ export function UserDashboard() {
                     value={profSlug}
                     onChange={(e) => setProfSlug(e.target.value)}
                     placeholder="my-store"
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm font-mono"
                   />
                 </div>
               </div>
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="px-6 py-2.5 rounded-xl bg-[#1C4D8D] hover:bg-[#163E73] text-white font-bold text-sm"
+                className="px-6 py-2.5 rounded-lg bg-[#0F6B5F] hover:bg-[#0B574D] text-white font-bold text-sm"
               >
                 {savingProfile ? '...' : t.saveProfile}
               </button>

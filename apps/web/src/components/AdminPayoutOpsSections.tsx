@@ -127,7 +127,7 @@ export function AdminPayoutOpsSections(props: {
             {payouts.map((p) => (
               <tr key={p.id}>
                 <td className="p-3">
-                  <div className="font-bold text-[#0F2854]">{p.fullName} ({p.countryCode})</div>
+                  <div className="font-bold text-[#0A3A35]">{p.fullName} ({p.countryCode})</div>
                   <div className="font-mono text-[11px] text-slate-500" dir="ltr">
                     {p.userEmail} · Risk {p.riskScore}/100
                   </div>
@@ -219,8 +219,8 @@ export function AdminPayoutOpsSections(props: {
             {providers.map((p) => (
               <tr key={p.id}>
                 <td className="p-3">
-                  <div className="font-bold text-[#0F2854] flex items-center gap-1.5">
-                    <CreditCard className="w-3.5 h-3.5 text-[#1C4D8D]" />
+                  <div className="font-bold text-[#0A3A35] flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5 text-[#0F6B5F]" />
                     <span>{p.displayNameAr}</span>
                   </div>
                   <div className="font-mono text-[11px] text-slate-500">
@@ -274,8 +274,8 @@ export function AdminPayoutOpsSections(props: {
     <div className="space-y-6">
       {/* Support Tickets Desk */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
-        <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-          <HelpCircle className="w-4 h-4 text-[#1C4D8D]" />
+        <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+          <HelpCircle className="w-4 h-4 text-[#0F6B5F]" />
           <span>{lang === 'ar' ? 'تذاكر الدعم الفني' : 'Support Tickets Desk'}</span>
         </h2>
         {tickets.length === 0 ? (
@@ -283,12 +283,12 @@ export function AdminPayoutOpsSections(props: {
         ) : (
           <div className="space-y-2.5">
             {tickets.map((t) => (
-              <div key={t.id} className="rounded-xl border border-slate-200 p-3.5 text-xs flex flex-wrap justify-between gap-3">
+              <div key={t.id} className="rounded-lg border border-slate-200 p-3.5 text-xs flex flex-wrap justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="font-mono font-bold text-[#1C4D8D]">
+                  <div className="font-mono font-bold text-[#0F6B5F]">
                     {t.ticketNumber} · {t.fullName} ({t.userEmail}) · {t.status}
                   </div>
-                  <div className="font-bold text-[#0F2854]">{t.subject}</div>
+                  <div className="font-bold text-[#0A3A35]">{t.subject}</div>
                   <div className="text-slate-600">{t.message}</div>
                 </div>
                 {t.status !== 'resolved' && (
@@ -342,8 +342,8 @@ export function AdminPayoutOpsSections(props: {
           }}
           className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3"
         >
-          <h2 className="font-extrabold text-sm text-[#0F2854] flex items-center gap-2">
-            <Mail className="w-4 h-4 text-[#1C4D8D]" />
+          <h2 className="font-semibold text-sm text-[#0A3A35] flex items-center gap-2">
+            <Mail className="w-4 h-4 text-[#0F6B5F]" />
             <span>{lang === 'ar' ? 'إعدادات البريد الإلكتروني (SMTP)' : 'Transactional Email Settings'}</span>
           </h2>
           <div className="grid grid-cols-3 gap-2">
@@ -354,7 +354,7 @@ export function AdminPayoutOpsSections(props: {
               placeholder="smtp.provider.com"
               value={smtpHost}
               onChange={(e) => setSmtpHost(e.target.value)}
-              className="col-span-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+              className="col-span-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
             />
             <input
               type="number"
@@ -362,7 +362,7 @@ export function AdminPayoutOpsSections(props: {
               dir="ltr"
               value={smtpPort}
               onChange={(e) => setSmtpPort(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
             />
           </div>
           <input
@@ -372,7 +372,7 @@ export function AdminPayoutOpsSections(props: {
             placeholder="SMTP Username"
             value={smtpUser}
             onChange={(e) => setSmtpUser(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="password"
@@ -380,7 +380,7 @@ export function AdminPayoutOpsSections(props: {
             placeholder="SMTP Password (Encrypted at rest)"
             value={smtpPass}
             onChange={(e) => setSmtpPass(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="email"
@@ -388,13 +388,13 @@ export function AdminPayoutOpsSections(props: {
             dir="ltr"
             value={fromEmail}
             onChange={(e) => setFromEmail(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <label className="flex items-center gap-2 text-xs font-bold">
             <input type="checkbox" checked={emailEnabled} onChange={(e) => setEmailEnabled(e.target.checked)} />
             <span>{lang === 'ar' ? 'تفعيل الإرسال عبر SMTP' : 'Enable SMTP Dispatch'}</span>
           </label>
-          <button type="submit" className="w-full py-2 rounded-xl bg-[#0F2854] text-white text-xs font-bold">
+          <button type="submit" className="w-full py-2 rounded-lg bg-[#0A3A35] text-white text-xs font-bold">
             حفظ إعدادات البريد
           </button>
         </form>
@@ -420,8 +420,8 @@ export function AdminPayoutOpsSections(props: {
           }}
           className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3"
         >
-          <h2 className="font-extrabold text-sm text-[#0F2854] flex items-center gap-2">
-            <Globe2 className="w-4 h-4 text-[#1C4D8D]" />
+          <h2 className="font-semibold text-sm text-[#0A3A35] flex items-center gap-2">
+            <Globe2 className="w-4 h-4 text-[#0F6B5F]" />
             <span>{lang === 'ar' ? 'إدارة الترجمات الديناميكية (AR / EN / FR)' : 'Dynamic Translation Manager'}</span>
           </h2>
           <input
@@ -431,7 +431,7 @@ export function AdminPayoutOpsSections(props: {
             placeholder="key (e.g. hero.banner)"
             value={trKey}
             onChange={(e) => setTrKey(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono"
           />
           <input
             type="text"
@@ -439,7 +439,7 @@ export function AdminPayoutOpsSections(props: {
             placeholder="النص بالعربية"
             value={trAr}
             onChange={(e) => setTrAr(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="text"
@@ -447,7 +447,7 @@ export function AdminPayoutOpsSections(props: {
             placeholder="English text"
             value={trEn}
             onChange={(e) => setTrEn(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <input
             type="text"
@@ -455,11 +455,11 @@ export function AdminPayoutOpsSections(props: {
             placeholder="Texte français"
             value={trFr}
             onChange={(e) => setTrFr(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs"
+            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs"
           />
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#1C4D8D] text-white text-xs font-bold"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#0F6B5F] text-white text-xs font-bold"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>حفظ الترجمة</span>

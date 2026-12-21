@@ -104,7 +104,7 @@ export function UserTeamSection(props: {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F2854]">
+          <h1 className="text-2xl font-semibold text-[#0A3A35]">
             {lang === 'ar' ? 'فريقي وشبكة الإحالات (3 مستويات)' : 'My Team — 3-Level Sales Affiliate Network'}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -118,11 +118,11 @@ export function UserTeamSection(props: {
             navigator.clipboard?.writeText(full).catch(() => {});
             notify(true, lang === 'ar' ? `تم نسخ رابط الدعوة: ${full}` : `Invite link copied: ${full}`);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F2854] hover:bg-[#1C4D8D] text-white text-xs font-bold"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0A3A35] hover:bg-[#0F6B5F] text-white text-xs font-bold"
         >
           <Copy className="w-4 h-4" />
           <span>{lang === 'ar' ? 'نسخ رابط الدعوة:' : 'Copy Invite Link:'}</span>
-          <span className="font-mono text-[#BDE8F5]">{summary.referralCode}</span>
+          <span className="font-mono text-[#BCDFCF]">{summary.referralCode}</span>
         </button>
       </div>
 
@@ -144,17 +144,17 @@ export function UserTeamSection(props: {
             onClick={() => setActiveLevel(lvl.level as 1 | 2 | 3)}
             className={`cursor-pointer rounded-2xl p-5 border transition-all ${
               activeLevel === lvl.level
-                ? 'bg-[#0F2854] text-white border-[#0F2854] shadow-lg'
-                : 'bg-white text-[#0F2854] border-slate-200 hover:border-[#1C4D8D]'
+                ? 'bg-[#0A3A35] text-white border-[#0A3A35] shadow-lg'
+                : 'bg-white text-[#0A3A35] border-slate-200 hover:border-[#0F6B5F]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold">
+              <span className="text-xs font-semibold">
                 {lang === 'ar' ? `المستوى ${lvl.level}` : `Level ${lvl.level}`}
               </span>
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                  activeLevel === lvl.level ? 'bg-white/15 text-[#BDE8F5]' : 'bg-[#EBF7FC] text-[#1C4D8D]'
+                  activeLevel === lvl.level ? 'bg-white/15 text-[#BCDFCF]' : 'bg-[#E4F3EC] text-[#0F6B5F]'
                 }`}
               >
                 {lvl.ratePct}%
@@ -162,13 +162,13 @@ export function UserTeamSection(props: {
             </div>
             <div className="mt-3 flex items-baseline justify-between">
               <div>
-                <div className="text-2xl font-extrabold tabular-nums">{lvl.membersCount}</div>
-                <div className={`text-[11px] ${activeLevel === lvl.level ? 'text-[#BDE8F5]' : 'text-slate-500'}`}>
+                <div className="text-2xl font-semibold tabular-nums">{lvl.membersCount}</div>
+                <div className={`text-[11px] ${activeLevel === lvl.level ? 'text-[#BCDFCF]' : 'text-slate-500'}`}>
                   {lang === 'ar' ? `مسوّق نشط: ${lvl.activeSellersCount}` : `Active Sellers: ${lvl.activeSellersCount}`}
                 </div>
               </div>
               <div className="text-end tabular-nums">
-                <div className="text-sm font-extrabold">{lvl.availableFormatted}</div>
+                <div className="text-sm font-semibold">{lvl.availableFormatted}</div>
                 <div className={`text-[11px] ${activeLevel === lvl.level ? 'text-amber-300' : 'text-amber-700'}`}>
                   {lang === 'ar' ? 'معلّق:' : 'Pending:'} {lvl.pendingFormatted}
                 </div>
@@ -181,8 +181,8 @@ export function UserTeamSection(props: {
       {/* Interactive 3-Level Tree */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-extrabold text-base text-[#0F2854] flex items-center gap-2">
-            <GitBranch className="w-4 h-4 text-[#1C4D8D]" />
+          <h2 className="font-semibold text-base text-[#0A3A35] flex items-center gap-2">
+            <GitBranch className="w-4 h-4 text-[#0F6B5F]" />
             <span>
               {lang === 'ar' ? `أعضاء المستوى ${activeLevel} في شجرة الإحالة` : `Level ${activeLevel} Referral Tree`}
             </span>
@@ -194,7 +194,7 @@ export function UserTeamSection(props: {
                 type="button"
                 onClick={() => setActiveLevel(l)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold ${
-                  activeLevel === l ? 'bg-[#1C4D8D] text-white' : 'bg-slate-100 text-slate-600'
+                  activeLevel === l ? 'bg-[#0F6B5F] text-white' : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 L{l}
@@ -227,11 +227,11 @@ export function UserTeamSection(props: {
               <tbody className="divide-y divide-slate-100">
                 {activeNodes.map((n) => (
                   <tr key={n.userId}>
-                    <td className="py-2.5 font-bold text-[#0F2854]">{n.displayName}</td>
+                    <td className="py-2.5 font-bold text-[#0A3A35]">{n.displayName}</td>
                     <td className="py-2.5 text-slate-500">{n.directSponsorName || '—'}</td>
                     <td className="py-2.5 font-mono">{n.countryCode}</td>
                     <td className="py-2.5 tabular-nums font-bold">{n.verifiedSalesCount}</td>
-                    <td className="py-2.5 text-end font-extrabold text-emerald-700 tabular-nums">
+                    <td className="py-2.5 text-end font-semibold text-emerald-700 tabular-nums">
                       {fmt(n.earnedForMeMinor)}
                     </td>
                   </tr>
@@ -244,7 +244,7 @@ export function UserTeamSection(props: {
 
       {/* Referral Commissions History */}
       <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
-        <h2 className="font-extrabold text-base text-[#0F2854]">
+        <h2 className="font-semibold text-base text-[#0A3A35]">
           {lang === 'ar' ? 'سجل عمولات الإحالة من المبيعات المؤهلة' : 'Sales Referral Commission History'}
         </h2>
         {commissions.length === 0 ? (
@@ -268,9 +268,9 @@ export function UserTeamSection(props: {
               <tbody className="divide-y divide-slate-100">
                 {commissions.map((c) => (
                   <tr key={c.id}>
-                    <td className="py-2.5 font-mono font-bold text-[#1C4D8D]">L{c.level}</td>
+                    <td className="py-2.5 font-mono font-bold text-[#0F6B5F]">L{c.level}</td>
                     <td className="py-2.5">
-                      <span className="font-bold text-[#0F2854]">{c.sourceMemberName}</span>{' '}
+                      <span className="font-bold text-[#0A3A35]">{c.sourceMemberName}</span>{' '}
                       <span className="text-slate-500">({c.sourceEventType})</span>
                     </td>
                     <td className="py-2.5 font-mono">{c.commissionRatePct}%</td>
@@ -287,7 +287,7 @@ export function UserTeamSection(props: {
                         {c.status}
                       </span>
                     </td>
-                    <td className="py-2.5 text-end font-extrabold tabular-nums">{fmt(c.amountMinor)}</td>
+                    <td className="py-2.5 text-end font-semibold tabular-nums">{fmt(c.amountMinor)}</td>
                   </tr>
                 ))}
               </tbody>
